@@ -40,10 +40,10 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 #s-players{background:var(--land);padding:20px 16px 40px;gap:16px;align-items:center}
 .wrap{width:100%;max-width:620px;display:flex;flex-direction:column;gap:14px}
 .top{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.plist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:340px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pcard{background:var(--card);border-radius:18px;padding:12px;text-align:center;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:auto;font-weight:700;color:var(--ink)}
 .pcard.sel{border-color:var(--coral);background:#fff3e8}
-.pcard svg{width:84px;height:84px}
+.pcard svg{width:100%;max-width:84px;height:auto}.pcard{padding:6px;font-size:13px}
 .pcard small{color:var(--muted);font-weight:700}
 .panel{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 0 #e3d8bd}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -52,7 +52,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .opttxt{background:#e8eef5;color:var(--deep);padding:8px 12px}
 .opttxt.sel{background:var(--deep);color:#fff}
 .creator{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
-.creator>svg{width:120px;height:120px;background:#eaf4fb;border-radius:24px}
+#prev{display:block;width:120px;margin:0 auto}#prev svg{width:120px;height:120px}
 @media(max-width:420px){.creator{grid-template-columns:minmax(0,1fr)}.creator>svg{margin:auto}}
 .lbl{font-weight:800;font-size:14px;color:var(--muted)}
 /* map */
@@ -156,7 +156,7 @@ const KEY='saugus-kaunas-v1';
 /* ---------- texts ---------- */
 const T={
 lt:{start:'Žaidimas apie tai, kaip ramiai ir protingai pasiruošti netikėtoms situacijoms. Tyrinėk Kauno žemėlapį, vykdyk misijas prie tikrų priedangų ir susirink išgyvenimo kuprinę.',
-players:'Žaidėjai',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
+players:'Žaidėjai',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',edit:'Keisti',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
 styles:['Trumpi','Ilgi','Garbanoti','Kuodas'],accs:['Nieko','Kepurė','Akiniai','Lankelis'],
 kit:'Kuprinė',facts:'Užrašai',tmap:'Lobio žemėlapis',piece:'Radai žemėlapio gabalą',tmapT:'Senasis tvirtovės žemėlapis',tmapS:'Kiekvienoje misijų slėptuvėje paslėptas vienas gabalas. Surink visus 12 ir rask lobį!',treasure:'Lobis rastas!',treasureTxt:'Tvirtovės sargų lobis yra ne auksas, o žinios ir pilna kuprinė. Dabar tu žinai, kaip apsaugoti save ir kitus. Tu tikras Kauno lobių ieškotojas!',hunt:'Šioje slėptuvėje paslėptas žemėlapio gabalas. Įveik užduotis ir jį rasi!',team:'Žaidėjai',about:'Apie',lang:'EN',
 legendM:'Žemėlapio gabalas',legendS:'Priedanga',legendD:'Atlikta',
@@ -179,7 +179,7 @@ aboutHtml:`<p>Žaidimas skirtas 7–14 metų vaikams. Jis moko ramiai: kur yra p
 <p class="small">Šaltiniai: PAGD duomenys open.geodata.gov.lt; lt72.lt; bendrasis pagalbos numeris 112.</p>`,
 reset:'Pradėti iš naujo (ištrinti visus žaidėjus)',sure:'Tikrai ištrinti? Paspausk dar kartą.'},
 en:{start:'A game about getting ready for emergencies, calmly and smartly. Explore the map of Kaunas, complete missions at real shelters and collect your survival backpack.',
-players:'Players',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
+players:'Players',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',edit:'Edit',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
 styles:['Short','Long','Curly','Bun'],accs:['None','Cap','Glasses','Headband'],
 kit:'Backpack',facts:'Notes',tmap:'Treasure map',piece:'You found map piece',tmapT:'The old fortress map',tmapS:'One piece is hidden at each mission shelter. Collect all 12 and find the treasure!',treasure:'Treasure found!',treasureTxt:'The fortress guards’ treasure isn’t gold. It’s knowledge and a full backpack. Now you know how to keep yourself and others safe. You are a true Kaunas treasure hunter!',hunt:'A map piece is hidden in this shelter. Complete the tasks to find it!',team:'Players',about:'About',lang:'LT',
 legendM:'Map piece',legendS:'Shelter',legendD:'Done',
@@ -321,9 +321,34 @@ const M=[
      why:{lt:'Taip pagalba atvyks greičiau.',en:'That way help arrives faster.'}}]}
 ];
 
+/* ---------- characters ---------- */
+const KINDS=['girl','boy','kid','cat','dog','deer','stork','oak'];
+const KN={lt:['Mergaitė','Berniukas','Vaikas','Katinas','Šuniukas','Elnias','Gandras','Ąžuolas'],en:['Girl','Boy','Kid','Cat','Puppy','Deer','Stork','Oak tree']};
+const ACC=['#c0392b','#2b6cb0','#2f9e6a','#9b7bd4','#f2b632','#e67e22'];
+const EYES=(y=50,dx=8,cx=50)=>`<circle cx="${cx-dx}" cy="${y}" r="3.2" fill="#2a1a0c"/><circle cx="${cx+dx}" cy="${y}" r="3.2" fill="#2a1a0c"/><circle cx="${cx-dx+1}" cy="${y-1}" r="1" fill="#fff"/><circle cx="${cx+dx+1}" cy="${y-1}" r="1" fill="#fff"/>`;
+const SMILE=(y=58,cx=50)=>`<path d="M${cx-6} ${y}c3 4 9 4 12 0" stroke="#2a1a0c" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+const CHEEK=(y=56)=>`<circle cx="37" cy="${y}" r="3.5" fill="#ff9e8a" opacity=".6"/><circle cx="63" cy="${y}" r="3.5" fill="#ff9e8a" opacity=".6"/>`;
+const SCARF=c=>`<path d="M32 72c10 6 26 6 36 0l2 7c-12 7-28 7-40 0z" fill="${c}"/><path d="M60 76l6 14-7 1-4-13z" fill="${c}"/>`;
+function charSvg(kind,c){
+ const bg=`<circle cx="50" cy="50" r="48" fill="#f3e3c3"/>`;
+ const body=`<path d="M20 100c0-18 13-27 30-27s30 9 30 27z" fill="#8a6a45"/>`;
+ const hat=`<ellipse cx="50" cy="30" rx="27" ry="6" fill="#a8763e" stroke="#3a2614" stroke-width="2"/><path d="M36 30c0-12 6-16 14-16s14 4 14 16z" fill="#c8955a" stroke="#3a2614" stroke-width="2"/><path d="M37 25h26" stroke="${c}" stroke-width="4"/>`;
+ const D={
+ girl:`${body}<g fill="#6b3e1f"><circle cx="24" cy="56" r="9"/><circle cx="76" cy="56" r="9"/></g><circle cx="24" cy="56" r="3" fill="${c}"/><circle cx="76" cy="56" r="3" fill="${c}"/><circle cx="50" cy="50" r="22" fill="#f1c9a0"/><path d="M28 48c0-16 10-22 22-22s22 6 22 22c-6-7-12-9-22-9s-16 2-22 9z" fill="#6b3e1f"/>${EYES()}${SMILE()}${CHEEK()}${SCARF(c)}`,
+ boy:`${body}<circle cx="50" cy="50" r="22" fill="#d9a477"/><path d="M28 46c0-14 10-20 22-20s22 6 22 20c-5-5-9-6-14-6l-4-5-4 5c-8 0-16 1-22 6z" fill="#2b1d14"/>${EYES()}${SMILE()}${CHEEK()}${SCARF(c)}${hat.replace(/cy="30"/,'cy="28"')}`,
+ kid:`${body}<path d="M26 74V48c0-16 10-24 24-24s24 8 24 24v26z" fill="#3a2614" opacity=".85"/><circle cx="50" cy="51" r="21" fill="#b97a4c"/><path d="M29 46c2-12 10-17 21-17s19 5 21 17c-8-6-14-7-21-7s-13 1-21 7z" fill="#3a2614"/><g fill="none" stroke="#2a1a0c" stroke-width="2.5"><circle cx="42" cy="51" r="6"/><circle cx="58" cy="51" r="6"/><path d="M48 51h4"/></g>${EYES(51)}${SMILE(60)}${SCARF(c)}`,
+ cat:`${body.replace('#8a6a45','#f0a04b')}<path d="M30 40l-2-20 16 10zM70 40l2-20-16 10z" fill="#e8913a" stroke="#3a2614" stroke-width="2"/><circle cx="50" cy="52" r="23" fill="#f0a04b"/><path d="M42 32l2 8M50 30v9M58 32l-2 8" stroke="#c46f1f" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="10" ry="7" fill="#fbe3c6"/>${EYES(50,9)}<path d="M47 57h6l-3 3z" fill="#e0607e"/><path d="M28 58l-10-2M28 62l-10 2M72 58l10-2M72 62l10 2" stroke="#3a2614" stroke-width="1.5"/>${SCARF(c)}`,
+ dog:`${body.replace('#8a6a45','#c8955a')}<circle cx="50" cy="52" r="23" fill="#e8c497"/><path d="M28 36c-8 4-10 18-4 26 4-6 6-14 8-20zM72 36c8 4 10 18 4 26-4-6-6-14-8-20z" fill="#8a5a33"/><circle cx="60" cy="46" r="7" fill="#c8955a"/>${EYES(48,9)}<ellipse cx="50" cy="59" rx="6" ry="4.5" fill="#2a1a0c"/><path d="M50 63v3m-5 1c3 3 7 3 10 0" stroke="#2a1a0c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M48 68c0 6 4 6 4 0" fill="#e0607e"/>${SCARF(c)}`,
+ deer:`${body.replace('#8a6a45','#a8763e')}<g stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"><path d="M38 32L28 12M31 20l-8 0M33 24l-6-8"/><path d="M62 32L72 12M69 20l8 0M67 24l6-8"/></g><path d="M28 42c-10-2-14 4-12 8 6 0 10-2 14-4zM72 42c10-2 14 4 12 8-6 0-10-2-14-4z" fill="#b5834a"/><path d="M30 46c0-12 9-18 20-18s20 6 20 18c0 14-8 26-20 26S30 60 30 46z" fill="#c8955a"/><ellipse cx="50" cy="62" rx="9" ry="7" fill="#f0dcb0"/>${EYES(48,9)}<ellipse cx="50" cy="58" rx="4" ry="3" fill="#2a1a0c"/><circle cx="40" cy="38" r="2" fill="#f0dcb0"/><circle cx="58" cy="36" r="2" fill="#f0dcb0"/>${SCARF(c)}`,
+ stork:`<path d="M44 74l-4 26M56 74l4 26" stroke="#e05a2a" stroke-width="4"/><ellipse cx="50" cy="76" rx="22" ry="14" fill="#fff" stroke="#ccc"/><path d="M30 76c8 8 30 10 40 0l2 10c-10 6-34 6-44 0z" fill="#2a1a0c"/><path d="M50 72V48" stroke="#fff" stroke-width="12"/><circle cx="50" cy="40" r="15" fill="#fff" stroke="#ddd"/><path d="M60 40l30 6-30 2z" fill="#e05a2a" stroke="#b8441c" stroke-width="1.5"/>${EYES(37,6,47)}${SCARF(c).replace(/72/g,'56').replace(/76/g,'60').replace(/79/g,'63').replace(/90/g,'74').replace(/91/g,'75').replace(/78/g,'62')}`,
+ oak:`<path d="M42 100V64h16v36z" fill="#8a5a33" stroke="#3a2614" stroke-width="2"/><g fill="#4f8a3a"><circle cx="30" cy="42" r="17"/><circle cx="70" cy="42" r="17"/><circle cx="50" cy="28" r="20"/><circle cx="50" cy="52" r="20"/><circle cx="34" cy="60" r="12"/><circle cx="66" cy="60" r="12"/></g><g fill="#6aa84f"><circle cx="40" cy="30" r="7"/><circle cx="64" cy="36" r="6"/></g>${EYES(50)}${SMILE(58)}${CHEEK(56)}<g transform="translate(70 66)"><ellipse rx="5" ry="6" fill="#c8955a" stroke="#3a2614" stroke-width="1.5"/><path d="M-6-3h12c0-5-12-5-12 0z" fill="#8a5a33"/></g><path d="M38 78h24v6H38z" fill="${c}"/>`
+ };
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${bg}${D[kind]||D.kid}</svg>`;
+}
 /* ---------- avatar ---------- */
 const SKIN=['#f9d7b5','#eebf94','#d39b6a','#a86b3c','#6e4325'],HAIR=['#2b1d14','#6b3e1f','#c58a3a','#f0d27a','#d9572b','#8a8f99'],SHIRT=['#ff7a59','#2b6cb0','#2f9e6a','#9b7bd4','#ffd23f','#e63946'];
 function avatar(a){
+ if(a&&a.kind)return charSvg(a.kind,ACC[a.c|0]);
  const s=SKIN[a.skin],h=HAIR[a.hair],c=SHIRT[a.shirt];
  const hairB=[`<path d="M28 44c0-16 10-24 22-24s22 8 22 24c-4-8-10-11-22-11s-18 3-22 11z" fill="${h}"/>`,
   `<path d="M26 70V44c0-16 10-24 24-24s24 8 24 24v26h-8V46c-4-6-9-9-16-9s-12 3-16 9v24z" fill="${h}"/>`,
@@ -347,6 +372,7 @@ const hedgehog=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy
 /* ---------- state ---------- */
 let S={lang:null,players:[],team:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.players))S=Object.assign(S,d)}catch(e){}
+if(S.players.length>1)S.players=S.players.slice(0,1);if(S.players[0])S.team=[S.players[0].id];else S.team=[];
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const L=()=>T[S.lang||'lt'];
 const ml=m=>m[S.lang||'lt'];
@@ -365,46 +391,30 @@ $('#veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
 $('#logo').innerHTML=`<path d="M14 22l22-8 28 8 22-8v64l-22 8-28-8-22 8z" fill="#f3e3c3" stroke="#f2b632" stroke-width="4" stroke-linejoin="round"/><path d="M36 14v64M64 22v64" stroke="#c8955a" stroke-width="3"/><path d="M22 66C34 56 44 60 52 50S66 36 74 32" stroke="#6b4423" stroke-width="3" stroke-dasharray="5 5" fill="none"/><path d="M68 26l10 10M78 26l-10 10" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="68" r="4" fill="#c0392b"/>`;
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;persist();document.documentElement.lang=S.lang;renderPlayers();show('s-players')}));
 
-/* players screen */
-let draft=null,delArm=false;
+/* player screen: one character per phone */
+let draft=null;
 function renderPlayers(){
- const t=L();
- const cards=S.players.map(p=>`<button class="pcard ${S.team.includes(p.id)?'sel':''}" data-p="${p.id}" aria-pressed="${S.team.includes(p.id)}">${avatar(p.a)}<span>${esc(p.name)}</span><small>${t.lvl} ${level(p.xp)} · ${title(p.xp)}</small></button>`).join('');
+ const t=L(),me=S.players[0];
+ if(!draft)draft=me?{name:me.name,a:me.a&&me.a.kind?{...me.a}:{kind:'girl',c:0}}:{name:'',a:{kind:'girl',c:0}};
+ const a=draft.a;
  $('#s-players').innerHTML=`<div class="wrap">
- <div class="top"><h2 style="font-size:36px;color:var(--deep)">${t.players}</h2><button class="btn2" id="langSw">${t.lang}</button></div>
- ${S.players.length?`<p style="margin:0">${t.pick}</p><div class="plist">${cards}</div>`:''}
- ${draft?creatorHtml():`<button class="btn2" id="newP">+ ${t.newp}</button>`}
- ${S.players.length&&!draft?`<button class="btn" id="go" style="font-size:20px">${S.team.length>1?t.playTeam:t.play}</button>`:''}
- </div>`;
- $('#langSw').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';persist();document.documentElement.lang=S.lang;renderPlayers()};
- document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;if(S.team.includes(id))S.team=S.team.filter(x=>x!==id);else if(S.team.length<4)S.team.push(id);persist();renderPlayers()});
- const n=$('#newP');if(n)n.onclick=()=>{draft={name:'',a:{skin:0,hair:1,style:0,shirt:Math.floor(Math.random()*6),acc:0}};renderPlayers()};
- const g=$('#go');if(g)g.onclick=()=>{if(!teamP().length){toast(t.min1);return}show('s-map')};
- if(draft)bindCreator();
-}
-function creatorHtml(){
- const t=L(),a=draft.a;
- const dots=(k,arr)=>arr.map((c,i)=>`<button class="opt ${a[k]===i?'sel':''}" style="background:${c}" data-k="${k}" data-v="${i}" aria-label="${k} ${i+1}"></button>`).join('');
- const txt=(k,arr)=>arr.map((c,i)=>`<button class="opttxt ${a[k]===i?'sel':''}" data-k="${k}" data-v="${i}">${c}</button>`).join('');
- return `<div class="panel"><h3 style="font-size:24px">${t.create}</h3><div class="creator"><span id="prev">${avatar(a)}</span><div style="display:flex;flex-direction:column;gap:10px">
+ <div class="top"><h2 style="font-size:34px;color:var(--deep)">${t.me}</h2><button class="btn2" id="langSw">${t.lang}</button></div>
+ <div class="panel">
+ <div class="creator"><span id="prev">${avatar(a)}</span><div style="display:flex;flex-direction:column;gap:8px">
  <label class="lbl" for="pname">${t.name}</label><input id="pname" maxlength="16" value="${esc(draft.name)}" autocomplete="off">
- <span class="lbl">${t.skin}</span><div class="row">${dots('skin',SKIN)}</div>
- <span class="lbl">${t.hair}</span><div class="row">${dots('hair',HAIR)}</div>
- <span class="lbl">${t.style}</span><div class="row">${txt('style',t.styles)}</div>
- <span class="lbl">${t.shirt}</span><div class="row">${dots('shirt',SHIRT)}</div>
- <span class="lbl">${t.acc}</span><div class="row">${txt('acc',t.accs)}</div>
- </div></div><div class="row"><button class="btn" id="saveP">${t.save}</button><button class="btn2" id="cancelP">${t.cancel}</button></div></div>`;
-}
-function bindCreator(){
- const t=L();
+ <span class="lbl">${t.color}</span><div class="row">${ACC.map((c,i)=>`<button class="opt ${a.c===i?'sel':''}" style="background:${c}" data-c="${i}" aria-label="${t.color} ${i+1}"></button>`).join('')}</div></div></div>
+ <span class="lbl">${t.pickC}</span>
+ <div class="plist">${KINDS.map((k,i)=>`<button class="pcard ${a.kind===k?'sel':''}" data-kind="${k}" aria-pressed="${a.kind===k}">${charSvg(k,ACC[a.c])}<span>${KN[S.lang||'lt'][i]}</span></button>`).join('')}</div>
+ </div>
+ <button class="btn" id="go" style="font-size:20px">${t.play}</button></div>`;
+ $('#langSw').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';persist();document.documentElement.lang=S.lang;renderPlayers()};
  $('#pname').oninput=e=>draft.name=e.target.value;
- document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{draft.a[b.dataset.k]=+b.dataset.v;b.parentNode.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('sel',x===b));$('#prev').innerHTML=avatar(draft.a)});
- $('#cancelP').onclick=()=>{draft=null;renderPlayers()};
- $('#saveP').onclick=()=>{const nm=draft.name.trim()||(S.lang==='en'?'Player':'Žaidėjas')+' '+(S.players.length+1);
-  const p={id:'p'+Date.now().toString(36),name:nm,a:draft.a,xp:0,kit:[],done:[],seen:[]};S.players.push(p);if(S.team.length<4)S.team.push(p.id);draft=null;persist();renderPlayers()};
- $('#pname').focus();
+ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{draft.a.kind=b.dataset.kind;renderPlayers()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{draft.a.c=+b.dataset.c;renderPlayers()});
+ $('#go').onclick=()=>{const nm=draft.name.trim()||KN[S.lang||'lt'][KINDS.indexOf(draft.a.kind)];
+  if(me){me.name=nm;me.a={...draft.a}}else S.players=[{id:'p'+Date.now().toString(36),name:nm,a:{...draft.a},xp:0,kit:[],done:[],seen:[]}];
+  S.players=S.players.slice(0,1);S.team=[S.players[0].id];draft=null;persist();show('s-map')};
 }
-
 /* ---------- map (Leaflet + OpenStreetMap) ---------- */
 const LF=window.L;
 const MI=Object.fromEntries(M.map((m,i)=>[m.s,i]));
@@ -531,7 +541,7 @@ function showFacts(){const t=L(),done=new Set(teamP().flatMap(p=>p.done));
  openSheet(`<button class="close" id="cl">✕</button><h2>${t.factsT}</h2><ul class="facts">${M.map((m,i)=>done.has(i)?`<li>${esc(ml(m).f)}</li>`:`<li class="lock">${i+1}. ${esc(ml(m).t)}: ${t.locked}</li>`).join('')}</ul>`);$('#cl').onclick=closeSheet}
 function showAbout(){const t=L();let armed=false;
  openSheet(`<button class="close" id="cl">✕</button><h2>${t.aboutT}</h2><div class="src">${t.aboutHtml}</div><button class="btn3" id="rst" style="color:#c0392b">${t.reset}</button>`);
- $('#cl').onclick=closeSheet;$('#rst').onclick=()=>{if(!armed){armed=true;$('#rst').textContent=t.sure;return}S={lang:S.lang,players:[],team:[]};persist();closeSheet();renderPlayers();show('s-players')}}
+ $('#cl').onclick=closeSheet;$('#rst').onclick=()=>{if(!armed){armed=true;$('#rst').textContent=t.sure;return}S={lang:S.lang,players:[],team:[]};draft=null;persist();closeSheet();renderPlayers();show('s-players')}}
 
 /* ---------- boot ---------- */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
