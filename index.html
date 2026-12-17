@@ -129,6 +129,11 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .mel{position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#3a2614;color:#fff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:8px}
 .me{animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.me{animation:none}}
 .accb{background:#fff;border:3px solid #d8c7a5;border-radius:14px;padding:6px 8px;min-width:58px;display:flex;align-items:center;justify-content:center}.accb.sel{border-color:#c0392b;background:#fbe3a6}
+#legend{display:none}
+.dock{gap:6px;flex-wrap:nowrap;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.db{background:#fffdf7;color:#3a2614;border:2px solid #3a2614;border-radius:16px;min-width:48px;height:48px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 6px #0003}
+.db svg{width:28px!important;height:28px!important}.db i{font-style:normal;font-weight:800;font-size:13px}.db b{font-size:18px}
+#dKit,#dMap{background:#f2b632}
 </style>
 </head>
 <body>
@@ -492,10 +497,10 @@ function renderHud(){
  const bp=`<svg viewBox="0 0 48 48"><path d="M12 18a12 12 0 0 1 24 0v22H12z" fill="#ff7a59" stroke="#16324f" stroke-width="3"/><rect x="17" y="26" width="14" height="9" rx="2" fill="#ffd23f" stroke="#16324f" stroke-width="2.5"/><path d="M19 12a5 5 0 0 1 10 0" stroke="#16324f" stroke-width="3" fill="none"/></svg>`;
  const mp=`<svg viewBox="0 0 48 48"><path d="M6 10l12-4 12 4 12-4v32l-12 4-12-4-12 4z" fill="#f3e3c3" stroke="#3a2614" stroke-width="3" stroke-linejoin="round"/><path d="M18 6v32M30 10v32" stroke="#3a2614" stroke-width="2"/><path d="M33 20l5 5M38 20l-5 5" stroke="#c0392b" stroke-width="3"/></svg>`;
  const bk=`<svg viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2z" fill="#7cc4e8" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v28" stroke="#16324f" stroke-width="3"/></svg>`;
- $('#dock').innerHTML=`<button class="btn" id="dKit">${bp}${t.kit} ${new Set(tp.flatMap(x=>x.kit)).size}/12</button><button class="btn" id="dMap">${mp}${t.tmap} ${new Set(tp.flatMap(x=>x.done)).size}/12</button><button class="btn2" id="dFacts">${bk}${t.facts}</button><button class="btn2" id="dAbout">${t.about}</button><button class="btn2" id="dLang">${t.lang}</button>`;
+ $('#dock').innerHTML=`<button class="db" id="dKit" aria-label="${t.kit}">${bp}<i>${new Set(tp.flatMap(x=>x.kit)).size}/12</i></button><button class="db" id="dMap" aria-label="${t.tmap}">${mp}<i>${new Set(tp.flatMap(x=>x.done)).size}/12</i></button><button class="db" id="dFacts" aria-label="${t.facts}">${bk}</button><button class="db" id="dAbout" aria-label="${t.about}"><b>i</b></button><button class="db" id="dLang"><b>${t.lang}</b></button>`;
  $('#dKit').onclick=showKit;$('#dMap').onclick=showTMap;$('#dFacts').onclick=showFacts;$('#dAbout').onclick=showAbout;
  $('#dLang').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';document.documentElement.lang=S.lang;persist();drawMap()};
- $('#legend').innerHTML=`<span><svg width="16" height="18" viewBox="-17 -26 34 40"><path d="M0 12c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" fill="#ff7a59" stroke="#16324f" stroke-width="3"/></svg>${t.legendM}</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#ffd23f" stroke="#16324f" stroke-width="2.5"/></svg>${t.legendS}</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#2f9e6a" stroke="#16324f" stroke-width="2.5"/></svg>${t.legendD}</span>`;
+
 }
 
 /* ---------- shelter card ---------- */
