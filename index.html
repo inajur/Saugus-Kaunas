@@ -141,17 +141,18 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .ava .lv{position:absolute;right:-4px;bottom:-4px;background:#c0392b;color:#fff;border:2px solid #fff;border-radius:12px;min-width:24px;height:24px;font-size:13px;line-height:20px;font-weight:800}
 .hpanel{background:#fffdf7;border-radius:16px;padding:10px 12px;box-shadow:0 2px 8px #0003;min-width:240px}
 .dock{display:none}
-#contB{display:flex}#contB svg{width:44px;height:44px;border-radius:50%;background:#fff}
+#contB{display:flex!important}#contB svg{width:44px;height:44px;border-radius:50%;background:#fff}
 </style>
 </head>
 <body>
 <div id="app">
  <section class="screen on" id="s-start">
   <svg width="150" height="150" viewBox="0 0 100 100" aria-hidden="true" id="logo"></svg>
-  <h1>Kauno lobių ieškotojai</h1>
-  <p id="startTxt">Prieš daugiau nei 100 metų Kaunas buvo tvirtovė. Jos sargai išslapstė seną žemėlapį po miesto slėptuves. Surink visus 12 gabalų, išmok būti pasiruošęs ir rask tvirtovės lobį!<br><br>Over 100 years ago Kaunas was a fortress. Its guards hid an old map in the city’s shelters. Find all 12 pieces, learn to be prepared and discover the fortress treasure!</p>
+  <h1 id="startH">Kauno lobių ieškotojai</h1>
+  <p id="startTxt"></p>
   <button class="btn" id="contB" style="display:none;font-size:20px;align-items:center;gap:10px;padding:6px 18px 6px 6px"></button>
-  <div class="langs"><button class="btn" data-lang="lt">Lietuviškai</button><button class="btn" data-lang="en">English</button></div>
+  <div class="langs" id="langs"><button class="btn" data-lang="lt">Lietuviškai</button><button class="btn" data-lang="en">English</button></div>
+  <button class="btn3" id="startAbout" style="color:#f2b632;min-width:150px"></button>
  </section>
  <section class="screen" id="s-players"></section>
  <section class="screen" id="s-map">
@@ -174,7 +175,7 @@ const KEY='saugus-kaunas-v1';
 /* ---------- texts ---------- */
 const T={
 lt:{start:'Žaidimas apie tai, kaip ramiai ir protingai pasiruošti netikėtoms situacijoms. Tyrinėk Kauno žemėlapį, vykdyk misijas prie tikrų priedangų ir susirink išgyvenimo kuprinę.',
-players:'Žaidėjai',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',bgc:'Fono spalva',accT:'Priedai',accN:['Akiniai','Kaspinėlis','Akies raištis','Drugelis','Gilės kepurė','Gimtadienio kepurėlė','Ausinės','Raudona skarelė','Mėlyna skarelė','Žalia skarelė','Geltona skarelė','Violetinė skarelė'],here:'Tu čia',near:'Artimiausia priedanga',far:'Atrodo, esi ne Kaune, todėl rodome miesto centrą.',geoNo:'Vietos nustatyti nepavyko. Leisk naršyklei naudoti tavo vietą (Nustatymai → Privatumas → Vietos paslaugos).',dist:'Nuo tavęs',locate:'Kur aš?',edit:'Keisti',menu:'Meniu',cont:'Tęsti žaidimą',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
+players:'Žaidėjai',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',bgc:'Fono spalva',accT:'Priedai',accN:['Akiniai','Kaspinėlis','Akies raištis','Drugelis','Gilės kepurė','Gimtadienio kepurėlė','Ausinės','Raudona skarelė','Mėlyna skarelė','Žalia skarelė','Geltona skarelė','Violetinė skarelė'],here:'Tu čia',near:'Artimiausia priedanga',far:'Atrodo, esi ne Kaune, todėl rodome miesto centrą.',geoNo:'Vietos nustatyti nepavyko. Leisk naršyklei naudoti tavo vietą (Nustatymai → Privatumas → Vietos paslaugos).',dist:'Nuo tavęs',locate:'Kur aš?',edit:'Keisti',menu:'Meniu',cont:'Tęsti žaidimą',begin:'Pradėti',gameT:'Kauno lobių ieškotojai',intro:'Prieš daugiau nei 100 metų Kaunas buvo tvirtovė. Jos sargai išslapstė seną žemėlapį po miesto slėptuves. Surink visus 12 gabalų, išmok būti pasiruošęs ir rask tvirtovės lobį!',fort:'KAUNO TVIRTOVĖ',streets:'Gatvių pavadinimai žemėlapyje rodomi lietuviškai, nes tai tikri vietovių pavadinimai.',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
 styles:['Trumpi','Ilgi','Garbanoti','Kuodas'],accs:['Nieko','Kepurė','Akiniai','Lankelis'],
 kit:'Kuprinė',facts:'Užrašai',tmap:'Lobio žemėlapis',piece:'Radai žemėlapio gabalą',tmapT:'Senasis tvirtovės žemėlapis',tmapS:'Kiekvienoje misijų slėptuvėje paslėptas vienas gabalas. Surink visus 12 ir rask lobį!',treasure:'Lobis rastas!',treasureTxt:'Tvirtovės sargų lobis yra ne auksas, o žinios ir pilna kuprinė. Dabar tu žinai, kaip apsaugoti save ir kitus. Tu tikras Kauno lobių ieškotojas!',hunt:'Šioje slėptuvėje paslėptas žemėlapio gabalas. Įveik užduotis ir jį rasi!',team:'Žaidėjai',about:'Apie',lang:'EN',
 legendM:'Žemėlapio gabalas',legendS:'Priedanga',legendD:'Atlikta',
@@ -197,7 +198,7 @@ aboutHtml:`<p>Žaidimas skirtas 7–14 metų vaikams. Jis moko ramiai: kur yra p
 <p class="small">Šaltiniai: PAGD duomenys open.geodata.gov.lt; lt72.lt; bendrasis pagalbos numeris 112.</p>`,
 reset:'Pradėti iš naujo (ištrinti visus žaidėjus)',sure:'Tikrai ištrinti? Paspausk dar kartą.'},
 en:{start:'A game about getting ready for emergencies, calmly and smartly. Explore the map of Kaunas, complete missions at real shelters and collect your survival backpack.',
-players:'Players',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',bgc:'Background',accT:'Extras',accN:['Glasses','Hair bow','Eye patch','Bow tie','Acorn cap','Party hat','Headphones','Red scarf','Blue scarf','Green scarf','Yellow scarf','Purple scarf'],here:'You are here',near:'Nearest shelter',far:'Looks like you are not in Kaunas, so we show the city centre.',geoNo:'Could not find your location. Allow the browser to use your location in Settings.',dist:'From you',locate:'Where am I?',edit:'Edit',menu:'Menu',cont:'Continue',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
+players:'Players',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',bgc:'Background',accT:'Extras',accN:['Glasses','Hair bow','Eye patch','Bow tie','Acorn cap','Party hat','Headphones','Red scarf','Blue scarf','Green scarf','Yellow scarf','Purple scarf'],here:'You are here',near:'Nearest shelter',far:'Looks like you are not in Kaunas, so we show the city centre.',geoNo:'Could not find your location. Allow the browser to use your location in Settings.',dist:'From you',locate:'Where am I?',edit:'Edit',menu:'Menu',cont:'Continue',begin:'Start',gameT:'Kaunas Treasure Hunters',intro:'Over 100 years ago Kaunas was a fortress. Its guards hid an old map in the city’s shelters. Find all 12 pieces, learn to be prepared and discover the fortress treasure!',fort:'KAUNAS FORTRESS',streets:'Street names on the map stay in Lithuanian because they are the real place names.',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
 styles:['Short','Long','Curly','Bun'],accs:['None','Cap','Glasses','Headband'],
 kit:'Backpack',facts:'Notes',tmap:'Treasure map',piece:'You found map piece',tmapT:'The old fortress map',tmapS:'One piece is hidden at each mission shelter. Collect all 12 and find the treasure!',treasure:'Treasure found!',treasureTxt:'The fortress guards’ treasure isn’t gold. It’s knowledge and a full backpack. Now you know how to keep yourself and others safe. You are a true Kaunas treasure hunter!',hunt:'A map piece is hidden in this shelter. Complete the tasks to find it!',team:'Players',about:'About',lang:'LT',
 legendM:'Map piece',legendS:'Shelter',legendD:'Done',
@@ -430,7 +431,7 @@ function openSheet(html){$('#sheet').innerHTML=html;$('#veil').classList.add('on
 function closeSheet(){$('#veil').classList.remove('on')}
 $('#veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
 
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',e=>{if(S.players[0]){e.stopImmediatePropagation();S.lang=b.dataset.lang;persist();document.documentElement.lang=S.lang;show('s-map')}}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();S.lang=b.dataset.lang;persist();document.documentElement.lang=S.lang;showStart()}));
 $('#logo').innerHTML=`<path d="M14 22l22-8 28 8 22-8v64l-22 8-28-8-22 8z" fill="#f3e3c3" stroke="#f2b632" stroke-width="4" stroke-linejoin="round"/><path d="M36 14v64M64 22v64" stroke="#c8955a" stroke-width="3"/><path d="M22 66C34 56 44 60 52 50S66 36 74 32" stroke="#6b4423" stroke-width="3" stroke-dasharray="5 5" fill="none"/><path d="M68 26l10 10M78 26l-10 10" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="68" r="4" fill="#c0392b"/>`;
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;persist();document.documentElement.lang=S.lang;renderPlayers();show('s-players')}));
 
@@ -512,10 +513,10 @@ function renderHud(){
  <button class="db" id="dKit" aria-label="${t.kit}">${bp}<i>${new Set(tp.flatMap(x=>x.kit)).size}/12</i></button>
  <button class="db" id="dMap" aria-label="${t.tmap}">${mp}<i>${new Set(tp.flatMap(x=>x.done)).size}/12</i></button></div>
  ${hudOpen?`<div class="hpanel"><div class="nm">${esc(p.name)}</div><div class="small" style="font-weight:800">${t.lvl} ${level(p.xp)} · ${title(p.xp)} · ${p.done.length}/12</div><div class="bar"><i style="width:${xp}%"></i></div>
- <div class="row" style="margin-top:8px"><button class="db" id="dHome" aria-label="${t.menu}">${hm}</button><button class="db" id="dEdit" aria-label="${t.edit}">${ed}</button><button class="db" id="dFacts" aria-label="${t.facts}">${bk}</button><button class="db" id="dAbout" aria-label="${t.about}"><b>i</b></button><button class="db" id="dLang"><b>${t.lang}</b></button></div></div>`:''}`;
+ <div class="row" style="margin-top:8px"><button class="db" id="dHome" aria-label="${t.menu}">${hm}</button><button class="db" id="dEdit" aria-label="${t.edit}">${ed}</button><button class="db" id="dFacts" aria-label="${t.facts}">${bk}</button><button class="db" id="dLang"><b>${t.lang}</b></button></div></div>`:''}`;
  $('#meBtn').onclick=()=>{hudOpen=!hudOpen;renderHud()};
  $('#dKit').onclick=showKit;$('#dMap').onclick=showTMap;
- if(hudOpen){$('#dHome').onclick=()=>{hudOpen=false;showStart()};$('#dEdit').onclick=()=>{hudOpen=false;renderPlayers();show('s-players')};$('#dFacts').onclick=showFacts;$('#dAbout').onclick=showAbout;
+ if(hudOpen){$('#dHome').onclick=()=>{hudOpen=false;showStart()};$('#dEdit').onclick=()=>{hudOpen=false;renderPlayers();show('s-players')};$('#dFacts').onclick=showFacts;
   $('#dLang').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';document.documentElement.lang=S.lang;persist();drawMap()}}
  $('#dock').innerHTML='';
 }
@@ -595,9 +596,9 @@ ${[[60,60],[330,60],[350,240],[60,260],[210,270],[300,120],[100,130],[330,180]].
 <path d="M40 40 Q120 100 190 150 T300 230" stroke="#6b4423" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
 <path d="M290 220l20 20M310 220l-20 20" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
 <g transform="translate(360 40)"><circle r="22" fill="none" stroke="#6b4423" stroke-width="2"/><path d="M0-20L5 0H-5z" fill="#c0392b"/><path d="M0 20L5 0H-5z" fill="#6b4423"/><text y="-26" text-anchor="middle" font-size="12" fill="#6b4423">Š</text></g>
-<text x="200" y="34" text-anchor="middle" font-family="Baloo 2,serif" font-weight="800" font-size="24" fill="#6b4423">KAUNO TVIRTOVĖ</text></svg>`;
+<text x="200" y="34" text-anchor="middle" font-family="Baloo 2,serif" font-weight="800" font-size="24" fill="#6b4423">__FORT__</text></svg>`;
 function tmapHtml(only){const have=only?new Set(only):new Set(teamP().flatMap(p=>p.done));
- return `<div class="tmap">${M.map((m,i)=>{const c=i%4,r=Math.floor(i/4);return `<div class="pc ${have.has(i)?'':'hid'}">${TART.replace('<svg ',`<svg style="left:-${c*100}%;top:-${r*100}%" `)}${have.has(i)?'':`<b>${i+1}</b>`}</div>`}).join('')}</div>`}
+ return `<div class="tmap">${M.map((m,i)=>{const c=i%4,r=Math.floor(i/4);return `<div class="pc ${have.has(i)?'':'hid'}">${TART.replace('__FORT__',L().fort).replace('<svg ',`<svg style="left:-${c*100}%;top:-${r*100}%" `)}${have.has(i)?'':`<b>${i+1}</b>`}</div>`}).join('')}</div>`}
 function showTMap(){const t=L(),n=new Set(teamP().flatMap(p=>p.done)).size;
  const chest=`<svg viewBox="0 0 100 80" width="140" height="112"><path d="M10 35h80v40H10z" fill="#a8763e" stroke="#3a2614" stroke-width="3"/><path d="M10 35c0-20 80-20 80 0" fill="#c8955a" stroke="#3a2614" stroke-width="3"/><rect x="44" y="40" width="12" height="14" rx="2" fill="#f2b632" stroke="#3a2614" stroke-width="2"/><g fill="#f2b632"><circle cx="30" cy="22" r="5"/><circle cx="70" cy="22" r="5"/><circle cx="50" cy="14" r="6"/></g></svg>`;
  openSheet(`<button class="close" id="cl">✕</button><h2>${t.tmapT}</h2><p style="margin:0">${t.tmapS}</p>${tmapHtml()}<div class="small"><b>${n}/12</b></div>${n>=12?`<div class="chest">${chest}<h3 style="font-size:26px">${t.treasure}</h3><p>${t.treasureTxt}</p></div>`:''}`);$('#cl').onclick=closeSheet}
@@ -608,11 +609,14 @@ function showKit(){const t=L(),have=new Set(teamP().flatMap(p=>p.kit));
 function showFacts(){const t=L(),done=new Set(teamP().flatMap(p=>p.done));
  openSheet(`<button class="close" id="cl">✕</button><h2>${t.factsT}</h2><ul class="facts">${M.map((m,i)=>done.has(i)?`<li>${esc(ml(m).f)}</li>`:`<li class="lock">${i+1}. ${esc(ml(m).t)}: ${t.locked}</li>`).join('')}</ul>`);$('#cl').onclick=closeSheet}
 function showAbout(){const t=L();let armed=false;
- openSheet(`<button class="close" id="cl">✕</button><h2>${t.aboutT}</h2><div class="src">${t.aboutHtml}</div><button class="btn3" id="rst" style="color:#c0392b">${t.reset}</button>`);
- $('#cl').onclick=closeSheet;$('#rst').onclick=()=>{if(!armed){armed=true;$('#rst').textContent=t.sure;return}S={lang:S.lang,players:[],team:[]};draft=null;persist();closeSheet();renderPlayers();show('s-players')}}
+ openSheet(`<button class="close" id="cl">✕</button><h2>${t.aboutT}</h2><div class="src">${t.aboutHtml}<p class="small">${t.streets}</p></div><button class="btn3" id="rst" style="color:#c0392b">${t.reset}</button>`);
+ $('#cl').onclick=closeSheet;$('#rst').onclick=()=>{if(!armed){armed=true;$('#rst').textContent=t.sure;return}S={lang:S.lang,players:[],team:[]};draft=null;persist();closeSheet();showStart()}}
 
-function showStart(){const p=S.players[0],c=$('#contB');
- if(p){c.style.display='';c.innerHTML=`${avatar(p.a)}<span>${L().cont}</span>`;c.onclick=()=>show('s-map')}else c.style.display='none';
+function showStart(){const p=S.players[0],c=$('#contB'),t=L();
+ $('#startH').textContent=t.gameT;$('#startTxt').textContent=t.intro;$('#startAbout').textContent=t.about;$('#startAbout').onclick=showAbout;
+ document.title=t.gameT;
+ document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===(S.lang||'lt');b.className=on?'btn':'btn3';b.style.color=on?'':'#f2b632'});
+ if(p){c.innerHTML=`${avatar(p.a)}<span>${t.cont}</span>`;c.onclick=()=>show('s-map')}else{c.innerHTML=`<span style="padding:6px 20px">${t.begin}</span>`;c.onclick=()=>{renderPlayers();show('s-players')}}
  show('s-start')}
 /* ---------- boot ---------- */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
