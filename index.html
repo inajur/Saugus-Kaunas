@@ -134,6 +134,13 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .db{background:#fffdf7;color:#3a2614;border:2px solid #3a2614;border-radius:16px;min-width:48px;height:48px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 6px #0003}
 .db svg{width:28px!important;height:28px!important}.db i{font-style:normal;font-weight:800;font-size:13px}.db b{font-size:18px}
 #dKit,#dMap{background:#f2b632}
+#who{background:none;box-shadow:none;padding:0;flex-direction:column;align-items:flex-start;gap:6px;max-width:none;flex:0}
+.hrow{display:flex;gap:8px;align-items:center}
+.ava{width:58px;height:58px;padding:0;border-radius:50%;border:3px solid #3a2614;background:#fff;position:relative;box-shadow:0 2px 6px #0003}
+.ava svg{width:52px!important;height:52px!important;display:block}
+.ava .lv{position:absolute;right:-4px;bottom:-4px;background:#c0392b;color:#fff;border:2px solid #fff;border-radius:12px;min-width:24px;height:24px;font-size:13px;line-height:20px;font-weight:800}
+.hpanel{background:#fffdf7;border-radius:16px;padding:10px 12px;box-shadow:0 2px 8px #0003;min-width:240px}
+.dock{display:none}
 </style>
 </head>
 <body>
@@ -489,18 +496,24 @@ function drawMap(){
  if(LM){markers.forEach((mk,i)=>{const mis=MI[i]!==undefined;mk.setIcon(LF.divIcon({className:'lpin',html:pinHtml(i),iconSize:mis?[40,46]:[22,22],iconAnchor:mis?[20,42]:[11,11]}))});setTimeout(()=>LM.invalidateSize(),50)}
  renderHud();
 }
+let hudOpen=false;
 function renderHud(){
  const t=L(),tp=teamP(),p=tp[0];if(!p)return;
  const xp=p.xp%150/150*100;
- $('#who').innerHTML=`${avatar(p.a)}<div style="flex:1"><div class="nm">${tp.length>1?tp.map(x=>esc(x.name)).join(', '):esc(p.name)}</div><div class="small" style="font-weight:800">${t.lvl} ${level(p.xp)} · ${title(p.xp)} · ${p.done.length}/12</div><div class="bar"><i style="width:${xp}%"></i></div></div>${tp.length>1?`<div class="mini">${tp.slice(1).map(x=>avatar(x.a)).join('')}</div>`:''}`;
- $('#who').onclick=()=>{renderPlayers();show('s-players')};
  const bp=`<svg viewBox="0 0 48 48"><path d="M12 18a12 12 0 0 1 24 0v22H12z" fill="#ff7a59" stroke="#16324f" stroke-width="3"/><rect x="17" y="26" width="14" height="9" rx="2" fill="#ffd23f" stroke="#16324f" stroke-width="2.5"/><path d="M19 12a5 5 0 0 1 10 0" stroke="#16324f" stroke-width="3" fill="none"/></svg>`;
  const mp=`<svg viewBox="0 0 48 48"><path d="M6 10l12-4 12 4 12-4v32l-12 4-12-4-12 4z" fill="#f3e3c3" stroke="#3a2614" stroke-width="3" stroke-linejoin="round"/><path d="M18 6v32M30 10v32" stroke="#3a2614" stroke-width="2"/><path d="M33 20l5 5M38 20l-5 5" stroke="#c0392b" stroke-width="3"/></svg>`;
  const bk=`<svg viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2z" fill="#7cc4e8" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v28" stroke="#16324f" stroke-width="3"/></svg>`;
- $('#dock').innerHTML=`<button class="db" id="dKit" aria-label="${t.kit}">${bp}<i>${new Set(tp.flatMap(x=>x.kit)).size}/12</i></button><button class="db" id="dMap" aria-label="${t.tmap}">${mp}<i>${new Set(tp.flatMap(x=>x.done)).size}/12</i></button><button class="db" id="dFacts" aria-label="${t.facts}">${bk}</button><button class="db" id="dAbout" aria-label="${t.about}"><b>i</b></button><button class="db" id="dLang"><b>${t.lang}</b></button>`;
- $('#dKit').onclick=showKit;$('#dMap').onclick=showTMap;$('#dFacts').onclick=showFacts;$('#dAbout').onclick=showAbout;
- $('#dLang').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';document.documentElement.lang=S.lang;persist();drawMap()};
-
+ const ed=`<svg viewBox="0 0 48 48"><path d="M10 38l4-12 20-20 8 8-20 20z" fill="#f2b632" stroke="#3a2614" stroke-width="3" stroke-linejoin="round"/><path d="M10 38l4-12 8 8z" fill="#3a2614"/></svg>`;
+ $('#who').innerHTML=`<div class="hrow"><button class="ava" id="meBtn" aria-expanded="${hudOpen}" aria-label="${esc(p.name)}">${avatar(p.a)}<span class="lv">${level(p.xp)}</span></button>
+ <button class="db" id="dKit" aria-label="${t.kit}">${bp}<i>${new Set(tp.flatMap(x=>x.kit)).size}/12</i></button>
+ <button class="db" id="dMap" aria-label="${t.tmap}">${mp}<i>${new Set(tp.flatMap(x=>x.done)).size}/12</i></button></div>
+ ${hudOpen?`<div class="hpanel"><div class="nm">${esc(p.name)}</div><div class="small" style="font-weight:800">${t.lvl} ${level(p.xp)} · ${title(p.xp)} · ${p.done.length}/12</div><div class="bar"><i style="width:${xp}%"></i></div>
+ <div class="row" style="margin-top:8px"><button class="db" id="dEdit" aria-label="${t.edit}">${ed}</button><button class="db" id="dFacts" aria-label="${t.facts}">${bk}</button><button class="db" id="dAbout" aria-label="${t.about}"><b>i</b></button><button class="db" id="dLang"><b>${t.lang}</b></button></div></div>`:''}`;
+ $('#meBtn').onclick=()=>{hudOpen=!hudOpen;renderHud()};
+ $('#dKit').onclick=showKit;$('#dMap').onclick=showTMap;
+ if(hudOpen){$('#dEdit').onclick=()=>{hudOpen=false;renderPlayers();show('s-players')};$('#dFacts').onclick=showFacts;$('#dAbout').onclick=showAbout;
+  $('#dLang').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';document.documentElement.lang=S.lang;persist();drawMap()}}
+ $('#dock').innerHTML='';
 }
 
 /* ---------- shelter card ---------- */
