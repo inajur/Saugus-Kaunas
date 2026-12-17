@@ -418,7 +418,7 @@ function renderPlayers(){
  <span class="lbl">${t.bgc}</span><div class="row">${BGS.map((c,i)=>`<button class="opt ${(a.bg|0)===i?'sel':''}" style="background:${c}" data-bg="${i}" aria-label="${t.bgc} ${i+1}"></button>`).join('')}</div>
  <span class="lbl">${t.accT}</span><div class="row">${ACCS.map((k,i)=>`<button class="opttxt ${a.acc&&a.acc[k]?'sel':''}" data-acc="${k}" aria-pressed="${!!(a.acc&&a.acc[k])}">${t.accN[i]}</button>`).join('')}</div></div></div>
  <span class="lbl">${t.pickC}</span>
- <div class="plist">${KINDS.map((k,i)=>`<button class="pcard ${a.kind===k?'sel':''}" data-kind="${k}" aria-pressed="${a.kind===k}">${charSvg(k,ACC[a.c],{bg:a.bg,acc:a.acc})}<span>${KN[S.lang||'lt'][i]}</span></button>`).join('')}</div>
+ <div class="plist">${KINDS.map((k,i)=>`<button class="pcard ${a.kind===k?'sel':''}" data-kind="${k}" aria-pressed="${a.kind===k}" aria-label="${KN[S.lang||'lt'][i]}">${charSvg(k,ACC[a.c],{bg:a.bg,acc:a.acc})}</button>`).join('')}</div>
  </div>
  <button class="btn" id="go" style="font-size:20px">${t.play}</button></div>`;
  $('#s-players').scrollTop=sy;
