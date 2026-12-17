@@ -12,6 +12,8 @@
 <title>Saugus Kaunas</title>
 <meta name="claude:search" content="Saugus Kaunas is a calm educational map game for children aged 7 to 14, in Lithuanian or English. Players create a character, explore an illustrated map of Kaunas with real public shelter locations, complete short missions with quizzes and mini-games, level up and collect items for a 72-hour emergency kit. Up to four players can play a team mission together on one phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script src="leaflet/leaflet.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--deep:#16324f;--deep2:#21476d;--sun:#ffd23f;--sun2:#ffe48a;--land:#f4ecd8;--park:#b9dc9c;--water:#7cc4e8;--ink:#13243a;--card:#fffdf7;--coral:#ff7a59;--ok:#2f9e6a;--muted:#5b6b7e}
@@ -55,7 +57,10 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .lbl{font-weight:800;font-size:14px;color:var(--muted)}
 /* map */
 #s-map{background:var(--water);position:relative;overflow:hidden}
-#map{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#map{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:#eae6dc;z-index:0}
+.lpin{background:none;border:0}.lpin svg{overflow:visible;display:block;filter:drop-shadow(0 1px 2px #0005)}
+.hud,.dock,.zoom,.legend{z-index:500}.leaflet-control-attribution{font-size:10px}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .hud{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;padding:10px;align-items:center;pointer-events:none}
 .hud>*{pointer-events:auto}
 .who{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:18px;padding:6px 12px 6px 6px;box-shadow:0 2px 8px #0003;flex:1;max-width:440px}
@@ -77,7 +82,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 @keyframes pulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
 @media(prefers-reduced-motion:reduce){.pin .pulse{animation:none}*{transition:none!important}}
 /* sheet */
-.veil{position:fixed;top:0;left:0;right:0;bottom:0;background:#0b1a2b99;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.veil{position:fixed;top:0;left:0;right:0;bottom:0;background:#0b1a2b99;display:none;align-items:flex-end;justify-content:center;z-index:2000}
 .veil.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 @media(min-width:700px){.veil{align-items:center}.sheet{border-radius:24px}}
@@ -112,7 +117,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .src a{color:var(--deep2);font-weight:800}
 .small{font-size:13px;color:var(--muted)}
 .close{align-self:flex-end;background:#e8eef5;color:var(--deep);width:44px;padding:0}
-.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;z-index:20;display:none}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;z-index:3000;display:none}
 </style>
 </head>
 <body>
@@ -125,7 +130,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
  </section>
  <section class="screen" id="s-players"></section>
  <section class="screen" id="s-map">
-  <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="map"></div>
   <div class="hud"><div class="who" id="who"></div></div>
   <div class="zoom"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="-">−</button></div>
   <div class="legend" id="legend"></div>
@@ -163,7 +168,7 @@ aboutT:'Apie žaidimą',
 aboutHtml:`<p>Žaidimas skirtas 7–14 metų vaikams. Jis moko ramiai: kur yra priedangos, ką daryti gavus perspėjimą, kaip susidėti kuprinę ir kaip padėti kitiems.</p>
 <p><b>Priedangų vietos</b> paimtos iš oficialaus Priešgaisrinės apsaugos ir gelbėjimo departamento (PAGD) atvirųjų duomenų rinkinio „Priedangų tinklas Lietuvoje“ (60 Kauno miesto priedangų, gruodžio 2026). Sąrašas keičiasi, todėl prieš lankydamiesi pasitikrinkite <a href="https://lt72.lt/priedangu-sarasas/" target="_blank" rel="noopener">lt72.lt priedangų sąraše</a>.</p>
 <p><b>Patarimai</b> paremti <a href="https://lt72.lt/" target="_blank" rel="noopener">LT72.lt</a> rekomendacijomis ir atmintine „Oro pavojus“.</p>
-<p>Žemėlapis yra supaprastintas piešinys – vietos apytikslės. Duomenys saugomi tik šiame telefone.</p>
+<p>Žemėlapis: OpenStreetMap / CARTO. Priedangos pažymėtos pagal oficialias PAGD koordinates. Žaidimo duomenys saugomi tik šiame telefone.</p>
 <p class="small">Šaltiniai: PAGD duomenys open.geodata.gov.lt; lt72.lt; bendrasis pagalbos numeris 112.</p>`,
 reset:'Pradėti iš naujo (ištrinti visus žaidėjus)',sure:'Tikrai ištrinti? Paspausk dar kartą.'},
 en:{start:'A game about getting ready for emergencies, calmly and smartly. Explore the map of Kaunas, complete missions at real shelters and collect your survival backpack.',
@@ -186,7 +191,7 @@ aboutT:'About the game',
 aboutHtml:`<p>For children aged 7–14. It calmly teaches where shelters are, what to do when an alert comes, how to pack a backpack and how to help others.</p>
 <p><b>Shelter locations</b> come from the official open dataset “Priedangų tinklas Lietuvoje” by the Fire and Rescue Department (PAGD): 60 shelters in Kaunas city, December 2026. The list changes, so check the <a href="https://lt72.lt/priedangu-sarasas/" target="_blank" rel="noopener">lt72.lt shelter list</a> before visiting.</p>
 <p><b>Advice</b> follows <a href="https://lt72.lt/" target="_blank" rel="noopener">LT72.lt</a> guidance and its “Air raid alert” leaflet.</p>
-<p>The map is a simplified drawing, so locations are approximate. Progress is saved only on this phone.</p>
+<p>Map: OpenStreetMap / CARTO. Shelters are placed at their official PAGD coordinates. Progress is saved only on this phone.</p>
 <p class="small">Sources: PAGD data on open.geodata.gov.lt; lt72.lt; emergency number 112.</p>`,
 reset:'Start over (delete all players)',sure:'Really delete? Tap again.'}};
 
@@ -393,85 +398,28 @@ function bindCreator(){
  $('#pname').focus();
 }
 
-/* ---------- map ---------- */
-const LON0=23.845,LON1=24.035,LAT0=54.835,LAT1=54.958,W=1000,H=Math.round(W*(LAT1-LAT0)/((LON1-LON0)*Math.cos(54.9*Math.PI/180)));
-const pr=(lon,lat)=>[(lon-LON0)/(LON1-LON0)*W,(LAT1-lat)/(LAT1-LAT0)*H];
-const path=pts=>{const p=pts.map(([a,b])=>pr(a,b));let d='M'+p[0].map(v=>v.toFixed(1)).join(' ');for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;d+=` Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`}const l=p[p.length-1];return d+` L${l[0].toFixed(1)} ${l[1].toFixed(1)}`};
-const NEMUNAS=[[24.04,54.888],[24.01,54.889],[23.995,54.887],[23.98,54.881],[23.965,54.872],[23.95,54.866],[23.935,54.869],[23.925,54.873],[23.918,54.877],[23.912,54.882],[23.905,54.887],[23.897,54.892],[23.886,54.8955],[23.875,54.898],[23.86,54.900],[23.84,54.906]];
-const NERIS=[[23.882,54.8965],[23.887,54.902],[23.896,54.908],[23.905,54.914],[23.912,54.921],[23.914,54.93],[23.92,54.94],[23.93,54.95],[23.945,54.962]];
-const PARKS=[[23.940,54.899,38,26],[23.962,54.951,80,40],[23.968,54.857,70,34],[23.885,54.935,40,24],[23.86,54.88,60,40],[24.005,54.915,50,34]];
-const DIST={lt:[['Senamiestis',23.893,54.8962],['Centras',23.918,54.893],['Žaliakalnis',23.943,54.907],['Vilijampolė',23.874,54.915],['Šilainiai',23.868,54.932],['Kalniečiai',23.922,54.917],['Eiguliai',23.945,54.937],['Dainava',23.978,54.928],['Gričiupis',23.965,54.893],['Petrašiūnai',24.0,54.899],['Aleksotas',23.885,54.872],['Šančiai',23.945,54.878],['Panemunė',23.95,54.852]],
- en:null};
-DIST.en=DIST.lt.map(d=>[d[0]==='Senamiestis'?'Old Town':d[0]==='Centras'?'Centre':d[0],d[1],d[2]]);
+/* ---------- map (Leaflet + OpenStreetMap) ---------- */
+const LF=window.L;
 const MI=Object.fromEntries(M.map((m,i)=>[m.s,i]));
-let vb={x:0,y:0,w:W,h:H},mapBuilt=false;
+let LM=null,markers=[];
+function pinHtml(i){const m=MI[i],tp=teamP();
+ if(m!==undefined){const d=tp.some(p=>p.done.includes(m));
+  return `<svg viewBox="-20 -42 40 46" width="40" height="46">${d?'':'<circle class="pulse" cy="-20" r="18" fill="#ff7a59"/>'}<path d="M0 4c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" transform="translate(0,-4)" fill="${d?'#2f9e6a':'#ff7a59'}" stroke="#16324f" stroke-width="3"/>${d?'<path d="M-7-26l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>':`<text y="-20" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">${m+1}</text>`}</svg>`}
+ const seen=tp.some(p=>p.seen.includes(i));
+ return `<svg viewBox="-11 -11 22 22" width="22" height="22"><rect x="-8" y="-8" width="16" height="16" rx="2" fill="${seen?'#2f9e6a':'#ffd23f'}" stroke="#16324f" stroke-width="2.5"/></svg>`}
 function buildMap(){
- const svg=$('#map');
- const parks=PARKS.map(([lo,la,rx,ry])=>{const[x,y]=pr(lo,la);return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#b9dc9c"/><g fill="#8cc474">${[[-.4,-.2],[.2,-.3],[.35,.25],[-.2,.3],[0,0]].map(([a,b])=>`<circle cx="${x+a*rx}" cy="${y+b*ry}" r="${Math.min(rx,ry)*.22}"/>`).join('')}</g>`}).join('');
- const lagoon=(()=>{const[x,y]=pr(24.03,54.887);return `<ellipse cx="${x+20}" cy="${y}" rx="60" ry="34" fill="#7cc4e8"/>`})();
- const nem=path(NEMUNAS),ner=path(NERIS);
- svg.innerHTML=`<defs><pattern id="blk" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="26" height="26" fill="#f4ecd8"/><rect x="3" y="3" width="20" height="20" rx="3" fill="#efe4cb"/></pattern></defs>
- <rect x="-2000" y="-2000" width="${W+4000}" height="${H+4000}" fill="#e9dfc5"/>
- <rect x="0" y="0" width="${W}" height="${H}" rx="40" fill="url(#blk)"/>
- ${parks}${lagoon}
- <path d="${nem}" fill="none" stroke="#5aa9d6" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="${nem}" fill="none" stroke="#7cc4e8" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="${ner}" fill="none" stroke="#5aa9d6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="${ner}" fill="none" stroke="#7cc4e8" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
- <text font-family="Baloo 2,sans-serif" font-weight="800" fill="#2b6cb0" font-size="20" opacity=".8"><textPath href="#nemP" startOffset="30%">Nemunas</textPath></text>
- <path id="nemP" d="${path(NEMUNAS.slice(4,11))}" fill="none"/>
- <text font-family="Baloo 2,sans-serif" font-weight="800" fill="#2b6cb0" font-size="18" opacity=".8"><textPath href="#nerP" startOffset="20%">Neris</textPath></text>
- <path id="nerP" d="${path(NERIS.slice(3,8))}" fill="none"/>
- <g id="dist" font-family="Baloo 2,sans-serif" font-weight="800" fill="#8b7a55" text-anchor="middle"></g>
- <g transform="translate(${W-70},${H-90})"><circle r="30" fill="#fffdf7" stroke="#16324f" stroke-width="3"/><path d="M0-24L8 0H-8z" fill="#ff7a59"/><path d="M0 24L8 0H-8z" fill="#16324f"/><text y="-32" text-anchor="middle" font-weight="900" font-size="16" fill="#16324f">N</text></g>
- <g id="pins"></g>`;
- const pins=SH.map((s,i)=>{const[x,y]=pr(s[5],s[6]);const m=MI[i];
-  if(m!==undefined)return `<g class="pin" data-s="${i}" data-x="${x}" data-y="${y}" role="button" tabindex="0" aria-label="${esc(s[1])}"><circle class="pulse" r="20" fill="#ff7a59"/><g class="mk"></g></g>`;
-  return `<g class="pin" data-s="${i}" data-x="${x}" data-y="${y}" role="button" tabindex="0" aria-label="${esc(s[1])}"><circle r="16" fill="transparent"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#ffd23f" stroke="#16324f" stroke-width="2.5"/></g>`}).join('');
- // draw plain pins first, missions on top
- const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');
- $('#pins').innerHTML=pins;
- const g=$('#pins');[...g.children].filter(p=>MI[p.dataset.s]!==undefined).forEach(p=>g.appendChild(p));
- // initial view: centre
- const ar=svg.clientWidth/svg.clientHeight||.6;const w=ar<1?620:900;vb={w,h:w/ar,x:0,y:0};const[cx,cy]=pr(23.925,54.905);vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;
- bindPan();mapBuilt=true;
+ if(!LF){$('#map').innerHTML='<p style="padding:80px 20px;text-align:center;font-weight:800">Žemėlapiui reikia interneto ryšio. / The map needs an internet connection.</p>';return}
+ LM=LF.map('map',{zoomControl:false,attributionControl:true,minZoom:11,maxZoom:18,maxBounds:[[54.78,23.72],[55.02,24.15]]}).setView([54.9,23.925],13);
+ LF.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LM);
+ markers=SH.map((s,i)=>{const mis=MI[i]!==undefined;
+  const mk=LF.marker([s[6],s[5]],{zIndexOffset:mis?1000:0,keyboard:true,title:s[1],icon:LF.divIcon({className:'lpin',html:pinHtml(i),iconSize:mis?[40,46]:[22,22],iconAnchor:mis?[20,42]:[11,11]})}).addTo(LM);
+  mk.on('click',()=>openShelter(i));return mk});
+ $('#zin').onclick=()=>LM.zoomIn();$('#zout').onclick=()=>LM.zoomOut();
 }
 function drawMap(){
- if(!mapBuilt)buildMap();
- const done=new Set(teamP().flatMap(p=>p.done)),seen=new Set(teamP().flatMap(p=>p.seen));
- document.querySelectorAll('#pins .pin').forEach(p=>{const i=+p.dataset.s,m=MI[i];
-  if(m!==undefined){const d=done.has(m);p.querySelector('.pulse').style.display=d?'none':'';
-   p.querySelector('.mk').innerHTML=`<path d="M0 6c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" transform="translate(0,6)" fill="${d?'#2f9e6a':'#ff7a59'}" stroke="#16324f" stroke-width="3"/>${d?'<path d="M-7-13l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>':`<text y="-7" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">${m+1}</text>`}`}
-  else p.querySelector('rect').setAttribute('fill',seen.has(i)?'#2f9e6a':'#ffd23f')});
- $('#dist').innerHTML=DIST[S.lang||'lt'].map(([n,lo,la])=>{const[x,y]=pr(lo,la);return `<text x="${x}" y="${y}" font-size="19">${esc(n)}</text>`}).join('');
- renderHud();applyVB();
-}
-function applyVB(){
- const svg=$('#map');svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
- const k=Math.max(.45,Math.min(1.4,vb.w/(svg.clientWidth||400)*.9));
- document.querySelectorAll('#pins .pin').forEach(p=>p.setAttribute('transform',`translate(${p.dataset.x},${p.dataset.y}) scale(${k})`));
- $('#dist').style.fontSize='';$('#dist').setAttribute('opacity',vb.w>1400?0:1);
-}
-function zoom(f,cx,cy){const svg=$('#map'),r=svg.getBoundingClientRect();
- if(cx===undefined){cx=r.width/2;cy=r.height/2}
- const nw=Math.max(150,Math.min(W*1.6,vb.w*f)),k=nw/vb.w;
- const px=vb.x+cx/r.width*vb.w,py=vb.y+cy/r.height*vb.h;
- vb={x:px-(px-vb.x)*k,y:py-(py-vb.y)*k,w:nw,h:vb.h*k};clampVB();applyVB()}
-function clampVB(){vb.x=Math.max(-vb.w/2,Math.min(W-vb.w/2,vb.x));vb.y=Math.max(-vb.h/2,Math.min(H-vb.h/2,vb.y))}
-function bindPan(){
- const svg=$('#map'),pts=new Map();let moved=0,last=null,startD=0;
- svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last=null;startD=0});
- svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  const r=svg.getBoundingClientRect();
-  if(pts.size===1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;moved+=Math.abs(dx)+Math.abs(dy);vb.x-=dx*vb.w/r.width;vb.y-=dy*vb.h/r.height;clampVB();applyVB()}
-  else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);moved+=10;if(startD){zoom(startD/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}startD=d}});
- const up=e=>{const wasTap=pts.size===1&&moved<8;pts.delete(e.pointerId);startD=0;
-  if(wasTap){const el=document.elementFromPoint(e.clientX,e.clientY);const pin=el&&el.closest&&el.closest('.pin');if(pin)openShelter(+pin.dataset.s)}};
- svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);startD=0});
- svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
- svg.addEventListener('keydown',e=>{const pin=e.target.closest&&e.target.closest('.pin');if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openShelter(+pin.dataset.s)}});
- $('#zin').onclick=()=>zoom(1/1.4);$('#zout').onclick=()=>zoom(1.4);
- addEventListener('resize',()=>{const ar=svg.clientWidth/svg.clientHeight;if(ar)vb.h=vb.w/ar;applyVB()});
+ if(!LM)buildMap();
+ if(LM){markers.forEach((mk,i)=>{const mis=MI[i]!==undefined;mk.setIcon(LF.divIcon({className:'lpin',html:pinHtml(i),iconSize:mis?[40,46]:[22,22],iconAnchor:mis?[20,42]:[11,11]}))});setTimeout(()=>LM.invalidateSize(),50)}
+ renderHud();
 }
 function renderHud(){
  const t=L(),tp=teamP(),p=tp[0];if(!p)return;
