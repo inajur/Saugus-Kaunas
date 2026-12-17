@@ -1,4 +1,4 @@
-# Saugus Kaunas
+# Kauno lobių ieškotojai
 
 Ramus edukacinis žaidimas 7–14 metų vaikams (LT/EN): Kauno žemėlapis su tikromis priedangomis, misijos, lygiai ir 72 valandų kuprinė.
 

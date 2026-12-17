@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16324f">
+<meta name="theme-color" content="#3a2614">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Saugus Kaunas">
+<meta name="apple-mobile-web-app-title" content="Lobių ieškotojai">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Saugus Kaunas</title>
-<meta name="claude:search" content="Saugus Kaunas is a calm educational map game for children aged 7 to 14, in Lithuanian or English. Players create a character, explore an illustrated map of Kaunas with real public shelter locations, complete short missions with quizzes and mini-games, level up and collect items for a 72-hour emergency kit. Up to four players can play a team mission together on one phone.">
+<title>Kauno lobių ieškotojai</title>
+<meta name="claude:search" content="Kauno lobių ieškotojai (Kaunas Treasure Hunters) is a calm educational map game for children aged 7 to 14, in Lithuanian or English. Players are treasure hunters who create a character, explore an illustrated map of Kaunas with real public shelter locations, complete short missions with quizzes and mini-games, level up and collect items for a 72-hour emergency kit. Up to four players can play a team mission together on one phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <script src="leaflet/leaflet.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--deep:#16324f;--deep2:#21476d;--sun:#ffd23f;--sun2:#ffe48a;--land:#f4ecd8;--park:#b9dc9c;--water:#7cc4e8;--ink:#13243a;--card:#fffdf7;--coral:#ff7a59;--ok:#2f9e6a;--muted:#5b6b7e}
+:root{color-scheme:light;--deep:#3a2614;--deep2:#6b4423;--sun:#f2b632;--sun2:#fbe3a6;--land:#f3e3c3;--park:#b9dc9c;--water:#7cc4e8;--ink:#13243a;--card:#fffdf7;--coral:#ff7a59;--ok:#2f9e6a;--muted:#5b6b7e}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
@@ -31,7 +31,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .screen{flex:1;overflow:auto;display:none}
 .screen.on{display:flex;flex-direction:column}
 /* start */
-#s-start{background:var(--deep);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+#s-start{background:radial-gradient(circle at 50% 30%,#6b4423,#3a2614 70%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
 #s-start h1{font-size:clamp(40px,11vw,64px);color:var(--sun)}
 #s-start p{max-width:30em;margin:0 auto;color:#d6e3f0}
 .langs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -75,7 +75,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .dock svg{width:22px;height:22px}
 .zoom{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
 .zoom button{width:46px;height:46px;padding:0;font-size:24px;background:var(--card);color:var(--deep);box-shadow:0 2px 8px #0003}
-.legend{position:absolute;left:10px;bottom:calc(70px + env(safe-area-inset-bottom));background:#fffdf7e6;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.legend{position:absolute;left:10px;top:84px;background:#fffdf7e6;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:2px}
 .legend span{display:flex;align-items:center;gap:6px}
 .pin{cursor:pointer}
 .pin .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -118,14 +118,21 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .small{font-size:13px;color:var(--muted)}
 .close{align-self:flex-end;background:#e8eef5;color:var(--deep);width:44px;padding:0}
 .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;z-index:3000;display:none}
+.tmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#5a3d22}
+.tmap .pc{position:relative;overflow:hidden}
+.tmap .pc svg{position:absolute;width:400%;height:300%}
+.tmap .pc.hid{background:repeating-linear-gradient(45deg,#4a311b,#4a311b 6px,#553820 6px,#553820 12px);outline:1px dashed #8a6a45}
+.tmap .pc.hid svg{display:none}
+.tmap .pc b{position:absolute;inset:auto 4px 2px auto;color:#f2b632;font-size:12px}
+.chest{text-align:center}
 </style>
 </head>
 <body>
 <div id="app">
  <section class="screen on" id="s-start">
   <svg width="150" height="150" viewBox="0 0 100 100" aria-hidden="true" id="logo"></svg>
-  <h1>Saugus Kaunas</h1>
-  <p id="startTxt">Žaidimas apie tai, kaip ramiai ir protingai pasiruošti netikėtoms situacijoms. / A calm game about getting ready for emergencies.</p>
+  <h1>Kauno lobių ieškotojai</h1>
+  <p id="startTxt">Prieš daugiau nei 100 metų Kaunas buvo tvirtovė. Jos sargai išslapstė seną žemėlapį po miesto slėptuves. Surink visus 12 gabalų, išmok būti pasiruošęs ir rask tvirtovės lobį!<br><br>Over 100 years ago Kaunas was a fortress. Its guards hid an old map in the city’s shelters. Find all 12 pieces, learn to be prepared and discover the fortress treasure!</p>
   <div class="langs"><button class="btn" data-lang="lt">Lietuviškai</button><button class="btn" data-lang="en">English</button></div>
  </section>
  <section class="screen" id="s-players"></section>
@@ -151,16 +158,16 @@ const T={
 lt:{start:'Žaidimas apie tai, kaip ramiai ir protingai pasiruošti netikėtoms situacijoms. Tyrinėk Kauno žemėlapį, vykdyk misijas prie tikrų priedangų ir susirink išgyvenimo kuprinę.',
 players:'Žaidėjai',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
 styles:['Trumpi','Ilgi','Garbanoti','Kuodas'],accs:['Nieko','Kepurė','Akiniai','Lankelis'],
-kit:'Kuprinė',facts:'Atmintinė',team:'Žaidėjai',about:'Apie',lang:'EN',
-legendM:'Misija',legendS:'Priedanga',legendD:'Atlikta',
-titles:['Naujokas','Žvalgas','Pagalbininkas','Budėtojas','Saugotojas','Gelbėtojas','Kapitonas'],
+kit:'Kuprinė',facts:'Užrašai',tmap:'Lobio žemėlapis',piece:'Radai žemėlapio gabalą',tmapT:'Senasis tvirtovės žemėlapis',tmapS:'Kiekvienoje misijų slėptuvėje paslėptas vienas gabalas. Surink visus 12 ir rask lobį!',treasure:'Lobis rastas!',treasureTxt:'Tvirtovės sargų lobis yra ne auksas, o žinios ir pilna kuprinė. Dabar tu žinai, kaip apsaugoti save ir kitus. Tu tikras Kauno lobių ieškotojas!',hunt:'Šioje slėptuvėje paslėptas žemėlapio gabalas. Įveik užduotis ir jį rasi!',team:'Žaidėjai',about:'Apie',lang:'EN',
+legendM:'Žemėlapio gabalas',legendS:'Priedanga',legendD:'Atlikta',
+titles:['Naujokas','Pėdsekys','Žvalgas','Tyrinėtojas','Lobių medžiotojas','Tvirtovės sargas','Legendinis ieškotojas'],
 start2:'Pradėti misiją',later:'Vėliau',next:'Toliau',finish:'Baigti',again:'Gerai',
 turn:'Atsako',right:'Teisingai!',wrong:'Ne visai. Pabandyk dar kartą.',
 done:'Misija įvykdyta!',got:'Gavai į kuprinę',remember:'Svarbu prisiminti',teamBonus:'Komandinis priedas',
 cap:'Talpa',people:'žm.',open24:'Atvira visą parą',shelter:'Tikra Kauno priedanga',visit:'Pažymėti kaip aplankytą',visited:'Aplankyta',found:'Atrastos priedangos',
 realNote:'Tai tikra vieta iš oficialaus PAGD priedangų sąrašo. Aplankyk ją kartu su suaugusiuoju!',
 kitT:'Išgyvenimo kuprinė',kitS:'Už kiekvieną misiją gauni vieną daiktą. Surink visus 12!',
-factsT:'Ką svarbu prisiminti',locked:'Įvykdyk misiją, kad atrakintum.',
+factsT:'Tyrinėtojo užrašai',locked:'Įvykdyk misiją, kad atrakintum.',
 packQ:'Pažymėk daiktus, kuriuos verta įsidėti į kuprinę 72 valandoms.',packOk:'Patikrinti',packNeed:'Trūksta dar svarbių daiktų arba pažymėjai nereikalingą. Pažiūrėk dar kartą!',
 breathT:'Ramus kvėpavimas',inh:'Įkvėpk…',exh:'Iškvėpk…',breathDone:'Puiku! Kai neramu, šis pratimas padeda.',breathGo:'Pradėti',
 sel:'pažymėta',min1:'Pažymėk bent vieną žaidėją',del:'Ištrinti',
@@ -174,16 +181,16 @@ reset:'Pradėti iš naujo (ištrinti visus žaidėjus)',sure:'Tikrai ištrinti? 
 en:{start:'A game about getting ready for emergencies, calmly and smartly. Explore the map of Kaunas, complete missions at real shelters and collect your survival backpack.',
 players:'Players',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
 styles:['Short','Long','Curly','Bun'],accs:['None','Cap','Glasses','Headband'],
-kit:'Backpack',facts:'Remember',team:'Players',about:'About',lang:'LT',
-legendM:'Mission',legendS:'Shelter',legendD:'Done',
-titles:['Rookie','Scout','Helper','Watcher','Guardian','Rescuer','Captain'],
+kit:'Backpack',facts:'Notes',tmap:'Treasure map',piece:'You found map piece',tmapT:'The old fortress map',tmapS:'One piece is hidden at each mission shelter. Collect all 12 and find the treasure!',treasure:'Treasure found!',treasureTxt:'The fortress guards’ treasure isn’t gold. It’s knowledge and a full backpack. Now you know how to keep yourself and others safe. You are a true Kaunas treasure hunter!',hunt:'A map piece is hidden in this shelter. Complete the tasks to find it!',team:'Players',about:'About',lang:'LT',
+legendM:'Map piece',legendS:'Shelter',legendD:'Done',
+titles:['Rookie','Tracker','Scout','Explorer','Treasure hunter','Fortress guard','Legend'],
 start2:'Start mission',later:'Later',next:'Next',finish:'Finish',again:'OK',
 turn:'Answering',right:'Correct!',wrong:'Not quite. Try again.',
 done:'Mission complete!',got:'Added to your backpack',remember:'Remember',teamBonus:'Team bonus',
 cap:'Capacity',people:'people',open24:'Open 24/7',shelter:'A real shelter in Kaunas',visit:'Mark as visited',visited:'Visited',found:'Shelters found',
 realNote:'This is a real place from the official PAGD shelter list. Visit it together with an adult!',
 kitT:'Survival backpack',kitS:'Every mission gives you one item. Collect all 12!',
-factsT:'Things to remember',locked:'Complete the mission to unlock.',
+factsT:'Explorer’s notes',locked:'Complete the mission to unlock.',
 packQ:'Tap the items worth packing in a 72-hour backpack.',packOk:'Check',packNeed:'Something important is missing, or you picked something you don\u2019t need. Look again!',
 breathT:'Calm breathing',inh:'Breathe in…',exh:'Breathe out…',breathDone:'Great! When you feel worried, this exercise helps.',breathGo:'Start',
 sel:'selected',min1:'Pick at least one player',del:'Delete',
@@ -335,7 +342,7 @@ function avatar(a){
  ${a.style!=1?hairB:`<path d="M28 44c0-16 10-24 22-24s22 8 22 24c-4-8-10-11-22-11s-18 3-22 11z" fill="${h}"/>`}
  ${acc}</svg>`;
 }
-const hedgehog=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#16324f"/><g fill="#8a5a33"><path d="M20 64l-6-14 12 4-4-16 12 8 2-16 10 12 6-14 6 14 10-10v16l12-6-6 14 8 6-16 6H22z"/></g><ellipse cx="54" cy="64" rx="24" ry="16" fill="#e7c49a"/><circle cx="70" cy="58" r="3.5" fill="#16324f"/><circle cx="79" cy="66" r="4" fill="#16324f"/><path d="M60 70c4 3 8 3 11 0" stroke="#16324f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M28 54h22v20H28z" fill="#ffd23f" stroke="#16324f" stroke-width="2.5" transform="rotate(-8 39 64)"/></svg>`;
+const hedgehog=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3a2614"/><g fill="#8a5a33"><path d="M20 64l-6-14 12 4-4-16 12 8 2-16 10 12 6-14 6 14 10-10v16l12-6-6 14 8 6-16 6H22z"/></g><ellipse cx="54" cy="64" rx="24" ry="16" fill="#e7c49a"/><circle cx="70" cy="58" r="3.5" fill="#16324f"/><circle cx="79" cy="66" r="4" fill="#16324f"/><path d="M60 70c4 3 8 3 11 0" stroke="#16324f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M28 54h22v20H28z" fill="#f3e3c3" stroke="#3a2614" stroke-width="2.5" transform="rotate(-8 39 64)"/><path d="M33 60l12 8M45 60l-12 8" stroke="#c0392b" stroke-width="2.5"/><ellipse cx="58" cy="36" rx="24" ry="6" fill="#a8763e" stroke="#3a2614" stroke-width="2.5"/><path d="M44 36c0-12 6-16 14-16s14 4 14 16z" fill="#c8955a" stroke="#3a2614" stroke-width="2.5"/><path d="M45 31h26" stroke="#3a2614" stroke-width="3"/></svg>`;
 
 /* ---------- state ---------- */
 let S={lang:null,players:[],team:[]};
@@ -355,7 +362,7 @@ function openSheet(html){$('#sheet').innerHTML=html;$('#veil').classList.add('on
 function closeSheet(){$('#veil').classList.remove('on')}
 $('#veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
 
-$('#logo').innerHTML=`<rect x="8" y="8" width="84" height="84" rx="10" fill="#ffd23f"/><path d="M50 20L22 44v34h56V44z" fill="#16324f"/><path d="M38 78V58h24v20" fill="#ffd23f"/><circle cx="50" cy="46" r="6" fill="#ff7a59"/>`;
+$('#logo').innerHTML=`<path d="M14 22l22-8 28 8 22-8v64l-22 8-28-8-22 8z" fill="#f3e3c3" stroke="#f2b632" stroke-width="4" stroke-linejoin="round"/><path d="M36 14v64M64 22v64" stroke="#c8955a" stroke-width="3"/><path d="M22 66C34 56 44 60 52 50S66 36 74 32" stroke="#6b4423" stroke-width="3" stroke-dasharray="5 5" fill="none"/><path d="M68 26l10 10M78 26l-10 10" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="68" r="4" fill="#c0392b"/>`;
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;persist();document.documentElement.lang=S.lang;renderPlayers();show('s-players')}));
 
 /* players screen */
@@ -404,7 +411,7 @@ const MI=Object.fromEntries(M.map((m,i)=>[m.s,i]));
 let LM=null,markers=[];
 function pinHtml(i){const m=MI[i],tp=teamP();
  if(m!==undefined){const d=tp.some(p=>p.done.includes(m));
-  return `<svg viewBox="-20 -42 40 46" width="40" height="46">${d?'':'<circle class="pulse" cy="-20" r="18" fill="#ff7a59"/>'}<path d="M0 4c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" transform="translate(0,-4)" fill="${d?'#2f9e6a':'#ff7a59'}" stroke="#16324f" stroke-width="3"/>${d?'<path d="M-7-26l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>':`<text y="-20" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">${m+1}</text>`}</svg>`}
+  return `<svg viewBox="-20 -42 40 46" width="40" height="46">${d?'':'<circle class="pulse" cy="-20" r="18" fill="#f2b632"/>'}<path d="M0 4c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" transform="translate(0,-4)" fill="${d?'#2f9e6a':'#c0392b'}" stroke="#3a2614" stroke-width="3"/>${d?'<path d="M-7-26l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>':`<text y="-20" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">${m+1}</text>`}</svg>`}
  const seen=tp.some(p=>p.seen.includes(i));
  return `<svg viewBox="-11 -11 22 22" width="22" height="22"><rect x="-8" y="-8" width="16" height="16" rx="2" fill="${seen?'#2f9e6a':'#ffd23f'}" stroke="#16324f" stroke-width="2.5"/></svg>`}
 function buildMap(){
@@ -427,9 +434,10 @@ function renderHud(){
  $('#who').innerHTML=`${avatar(p.a)}<div style="flex:1"><div class="nm">${tp.length>1?tp.map(x=>esc(x.name)).join(', '):esc(p.name)}</div><div class="small" style="font-weight:800">${t.lvl} ${level(p.xp)} · ${title(p.xp)} · ${p.done.length}/12</div><div class="bar"><i style="width:${xp}%"></i></div></div>${tp.length>1?`<div class="mini">${tp.slice(1).map(x=>avatar(x.a)).join('')}</div>`:''}`;
  $('#who').onclick=()=>{renderPlayers();show('s-players')};
  const bp=`<svg viewBox="0 0 48 48"><path d="M12 18a12 12 0 0 1 24 0v22H12z" fill="#ff7a59" stroke="#16324f" stroke-width="3"/><rect x="17" y="26" width="14" height="9" rx="2" fill="#ffd23f" stroke="#16324f" stroke-width="2.5"/><path d="M19 12a5 5 0 0 1 10 0" stroke="#16324f" stroke-width="3" fill="none"/></svg>`;
+ const mp=`<svg viewBox="0 0 48 48"><path d="M6 10l12-4 12 4 12-4v32l-12 4-12-4-12 4z" fill="#f3e3c3" stroke="#3a2614" stroke-width="3" stroke-linejoin="round"/><path d="M18 6v32M30 10v32" stroke="#3a2614" stroke-width="2"/><path d="M33 20l5 5M38 20l-5 5" stroke="#c0392b" stroke-width="3"/></svg>`;
  const bk=`<svg viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2z" fill="#7cc4e8" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v28" stroke="#16324f" stroke-width="3"/></svg>`;
- $('#dock').innerHTML=`<button class="btn" id="dKit">${bp}${t.kit} ${new Set(tp.flatMap(x=>x.kit)).size}/12</button><button class="btn" id="dFacts">${bk}${t.facts}</button><button class="btn2" id="dAbout">${t.about}</button><button class="btn2" id="dLang">${t.lang}</button>`;
- $('#dKit').onclick=showKit;$('#dFacts').onclick=showFacts;$('#dAbout').onclick=showAbout;
+ $('#dock').innerHTML=`<button class="btn" id="dKit">${bp}${t.kit} ${new Set(tp.flatMap(x=>x.kit)).size}/12</button><button class="btn" id="dMap">${mp}${t.tmap} ${new Set(tp.flatMap(x=>x.done)).size}/12</button><button class="btn2" id="dFacts">${bk}${t.facts}</button><button class="btn2" id="dAbout">${t.about}</button><button class="btn2" id="dLang">${t.lang}</button>`;
+ $('#dKit').onclick=showKit;$('#dMap').onclick=showTMap;$('#dFacts').onclick=showFacts;$('#dAbout').onclick=showAbout;
  $('#dLang').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';document.documentElement.lang=S.lang;persist();drawMap()};
  $('#legend').innerHTML=`<span><svg width="16" height="18" viewBox="-17 -26 34 40"><path d="M0 12c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" fill="#ff7a59" stroke="#16324f" stroke-width="3"/></svg>${t.legendM}</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#ffd23f" stroke="#16324f" stroke-width="2.5"/></svg>${t.legendS}</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#2f9e6a" stroke="#16324f" stroke-width="2.5"/></svg>${t.legendD}</span>`;
 }
@@ -441,7 +449,7 @@ function openShelter(i){
  const t=L(),m=MI[i];
  if(m!==undefined){const mm=M[m],x=ml(mm),done=teamP().every(p=>p.done.includes(m));
   openSheet(`<button class="close" onclick="" id="cl" aria-label="x">✕</button><h2>${m+1}. ${esc(x.t)}</h2>${shelterInfo(i)}
-  <div class="story row" style="flex-wrap:nowrap;align-items:flex-start"><span style="width:64px;flex:none">${hedgehog}</span><span>${esc(x.st)}</span></div>
+  <div class="story row" style="flex-wrap:nowrap;align-items:flex-start"><span style="width:64px;flex:none">${hedgehog}</span><span>${esc(x.st)}<br><b>${t.hunt}</b></span></div>
   <div class="row">${icon(mm.item,'').replace('<svg','<svg width="40" height="40"')}<b>${esc(IT[mm.item][S.lang])}</b>${done?` <span class="tag">✓</span>`:''}</div>
   <p class="small" style="margin:0">${t.realNote}</p>
   <div class="row"><button class="btn" id="startM" style="flex:1">${t.start2}</button><button class="btn2" id="laterM">${t.later}</button></div>`);
@@ -494,12 +502,27 @@ function finish(){
  tp.forEach(p=>{const first=!p.done.includes(R.m);p.xp+=first?gain:Math.round(gain/4);if(first)p.done.push(R.m);if(!p.kit.includes(mm.item))p.kit.push(mm.item)});
  persist();
  const up=tp.filter((p,i)=>level(p.xp)>before[i]);
- openSheet(`<div class="reward"><h2>${t.done}</h2>${icon(mm.item,'big')}<div><b>${t.got}: ${esc(IT[mm.item][S.lang])}</b></div>
+ openSheet(`<div class="reward"><h2>${t.done}</h2>${icon(mm.item,'big')}<div><b>${t.got}: ${esc(IT[mm.item][S.lang])}</b></div><div style="width:160px">${tmapHtml([R.m])}</div><div><b>${t.piece} ${R.m+1}/12</b></div>
  <div class="tag" style="font-size:16px">+${gain} ${t.xp}${team?` (${t.teamBonus} +20)`:''}</div>
  ${up.map(p=>`<div class="turn" style="justify-content:center">${avatar(p.a)}${esc(p.name)}: ${t.lvl} ${level(p.xp)} · ${title(p.xp)}!</div>`).join('')}
  </div><div class="why"><div class="small" style="font-weight:800">${t.remember}</div>${esc(ml(mm).f)}</div><button class="btn" id="ok">${t.again}</button>`);
  $('#ok').onclick=()=>{closeSheet();drawMap()};R=null;drawMap();
 }
+
+/* ---------- treasure map ---------- */
+const TART=`<svg viewBox="0 0 400 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#f0dcb0"/><rect width="400" height="300" fill="none" stroke="#a8763e" stroke-width="10"/>
+<path d="M0 190C60 175 110 200 150 175S220 210 260 230 340 190 400 170" stroke="#7aa6b8" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M150 175C165 140 190 110 220 70S260 20 270 0" stroke="#7aa6b8" stroke-width="12" fill="none"/>
+${[[60,60],[330,60],[350,240],[60,260],[210,270],[300,120],[100,130],[330,180]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M0-16L6-6 16-6 9 2 12 13 0 7-12 13-9 2-16-6-6-6z" fill="#c8955a" stroke="#6b4423" stroke-width="2"/><text y="28" text-anchor="middle" font-size="12" font-family="Baloo 2,serif" fill="#6b4423">${['I','II','III','IV','V','VI','VII','VIII'][i]}</text></g>`).join('')}
+<path d="M40 40 Q120 100 190 150 T300 230" stroke="#6b4423" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+<path d="M290 220l20 20M310 220l-20 20" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(360 40)"><circle r="22" fill="none" stroke="#6b4423" stroke-width="2"/><path d="M0-20L5 0H-5z" fill="#c0392b"/><path d="M0 20L5 0H-5z" fill="#6b4423"/><text y="-26" text-anchor="middle" font-size="12" fill="#6b4423">Š</text></g>
+<text x="200" y="34" text-anchor="middle" font-family="Baloo 2,serif" font-weight="800" font-size="24" fill="#6b4423">KAUNO TVIRTOVĖ</text></svg>`;
+function tmapHtml(only){const have=only?new Set(only):new Set(teamP().flatMap(p=>p.done));
+ return `<div class="tmap">${M.map((m,i)=>{const c=i%4,r=Math.floor(i/4);return `<div class="pc ${have.has(i)?'':'hid'}">${TART.replace('<svg ',`<svg style="left:-${c*100}%;top:-${r*100}%" `)}${have.has(i)?'':`<b>${i+1}</b>`}</div>`}).join('')}</div>`}
+function showTMap(){const t=L(),n=new Set(teamP().flatMap(p=>p.done)).size;
+ const chest=`<svg viewBox="0 0 100 80" width="140" height="112"><path d="M10 35h80v40H10z" fill="#a8763e" stroke="#3a2614" stroke-width="3"/><path d="M10 35c0-20 80-20 80 0" fill="#c8955a" stroke="#3a2614" stroke-width="3"/><rect x="44" y="40" width="12" height="14" rx="2" fill="#f2b632" stroke="#3a2614" stroke-width="2"/><g fill="#f2b632"><circle cx="30" cy="22" r="5"/><circle cx="70" cy="22" r="5"/><circle cx="50" cy="14" r="6"/></g></svg>`;
+ openSheet(`<button class="close" id="cl">✕</button><h2>${t.tmapT}</h2><p style="margin:0">${t.tmapS}</p>${tmapHtml()}<div class="small"><b>${n}/12</b></div>${n>=12?`<div class="chest">${chest}<h3 style="font-size:26px">${t.treasure}</h3><p>${t.treasureTxt}</p></div>`:''}`);$('#cl').onclick=closeSheet}
 
 /* ---------- kit, facts, about ---------- */
 function showKit(){const t=L(),have=new Set(teamP().flatMap(p=>p.kit));
