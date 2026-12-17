@@ -49,6 +49,10 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .opt{width:48px;height:48px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #c9d3df}
 .opt.sel{box-shadow:0 0 0 3px var(--coral)}
+.chip{min-height:40px;padding:6px 12px;border-radius:20px;background:#e8eef5;color:var(--deep);font-size:14px;border:2px solid transparent}
+.chip.sel{background:var(--sun);border-color:var(--coral)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid #c9d3df;padding:8px 12px;width:100%;background:#fff;color:var(--ink)}
+.sheet h3{font-size:18px;color:var(--deep);margin:4px 0 0}
 .opttxt{background:#e8eef5;color:var(--deep);padding:8px 12px}
 .opttxt.sel{background:var(--deep);color:#fff}
 .creator{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
@@ -57,7 +61,12 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .lbl{font-weight:800;font-size:14px;color:var(--muted)}
 /* map */
 #s-map{background:var(--water);position:relative;overflow:hidden}
-#map{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:#eae6dc;z-index:0}
+#map{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:#f3ead6;z-index:0}
+#map .leaflet-tile-pane{filter:sepia(.12) saturate(1.6) hue-rotate(-14deg) brightness(.98)}
+#map::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;z-index:440;pointer-events:none;box-shadow:inset 0 0 70px 10px rgba(150,120,50,.28)}
+.deco{background:none;border:0}.deco svg{display:block;overflow:visible;filter:drop-shadow(0 2px 1px #0003)}
+.lmk{display:flex;flex-direction:column;align-items:center}.lmk b{white-space:nowrap;font:800 11px 'Baloo 2',sans-serif;color:#3a2614;background:#fffaf0e6;border-radius:8px;padding:0 6px;margin-top:1px}
+#map.zfar .lmk b{display:none}
 .lpin{background:none;border:0}.lpin svg{overflow:visible;display:block;filter:drop-shadow(0 1px 2px #0005)}
 .hud,.dock,.zoom,.legend{z-index:500}.leaflet-control-attribution{font-size:10px}
 .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -175,7 +184,7 @@ const KEY='saugus-kaunas-v1';
 /* ---------- texts ---------- */
 const T={
 lt:{start:'Žaidimas apie tai, kaip ramiai ir protingai pasiruošti netikėtoms situacijoms. Tyrinėk Kauno žemėlapį, vykdyk misijas prie tikrų priedangų ir susirink išgyvenimo kuprinę.',
-players:'Žaidėjai',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',bgc:'Fono spalva',accT:'Priedai',accN:['Akiniai','Kaspinėlis','Akies raištis','Drugelis','Gilės kepurė','Gimtadienio kepurėlė','Ausinės','Raudona skarelė','Mėlyna skarelė','Žalia skarelė','Geltona skarelė','Violetinė skarelė'],here:'Tu čia',near:'Artimiausia priedanga',far:'Atrodo, esi ne Kaune, todėl rodome miesto centrą.',geoNo:'Vietos nustatyti nepavyko. Leisk naršyklei naudoti tavo vietą (Nustatymai → Privatumas → Vietos paslaugos).',dist:'Nuo tavęs',locate:'Kur aš?',edit:'Keisti',menu:'Meniu',cont:'Tęsti žaidimą',begin:'Pradėti',gameT:'Kauno lobių ieškotojai',intro:'Prieš daugiau nei 100 metų Kaunas buvo tvirtovė. Jos sargai išslapstė seną žemėlapį po miesto slėptuves. Surink visus 12 gabalų, išmok būti pasiruošęs ir rask tvirtovės lobį!',fort:'KAUNO TVIRTOVĖ',streets:'Gatvių pavadinimai žemėlapyje rodomi lietuviškai, nes tai tikri vietovių pavadinimai.',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
+players:'Žaidėjai',distQ:'Kuriame Kauno rajone gyveni?',distNo:'Nesakysiu',schQ:'Kurią mokyklą lankai?',schNo:'Kita / nesakysiu',privNote:'Pagal tai parinksime artimiausias priedangas misijoms. Šie duomenys lieka tik tavo telefone.',geoT:'Ar galime pamatyti, kur esi?',geoWhy:'Žemėlapyje parodysime tave ir artimiausią priedangą. Tavo vieta niekur nesiunčiama – ji lieka tik tavo telefone.',geoYes:'Leisti',geoLater:'Ne dabar',geoHelpT:'Kaip įjungti vietą',geoHelp:'Telefonas neleido žaidimui matyti tavo vietos. Paprašyk suaugusiojo padėti:',geoIos:['Atidaryk Nustatymai → Privatumas ir sauga → Vietos nustatymo paslaugos ir įjunk jas.','Ten pat pasirink Safari svetainės → „Naudojant programą“.','Grįžk į žaidimą, Safari adreso juostoje paspausk aA → Svetainės nustatymai → Vieta → Leisti.'],geoAnd:['Nuleisk viršutinį meniu ir įjunk Vieta.','Chrome adreso juostoje paspausk spynelės ženklą → Leidimai → Vieta → Leisti.','Perkrauk puslapį.'],tryAgain:'Bandyti dar kartą',close2:'Uždaryti',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',bgc:'Fono spalva',accT:'Priedai',accN:['Akiniai','Kaspinėlis','Akies raištis','Drugelis','Gilės kepurė','Gimtadienio kepurėlė','Ausinės','Raudona skarelė','Mėlyna skarelė','Žalia skarelė','Geltona skarelė','Violetinė skarelė'],here:'Tu čia',near:'Artimiausia priedanga',far:'Atrodo, esi ne Kaune, todėl rodome miesto centrą.',geoNo:'Vietos nustatyti nepavyko. Leisk naršyklei naudoti tavo vietą (Nustatymai → Privatumas → Vietos paslaugos).',dist:'Nuo tavęs',locate:'Kur aš?',edit:'Keisti',menu:'Meniu',cont:'Tęsti žaidimą',begin:'Pradėti',gameT:'Kauno lobių ieškotojai',intro:'Prieš daugiau nei 100 metų Kaunas buvo tvirtovė. Jos sargai išslapstė seną žemėlapį po miesto slėptuves. Surink visus 12 gabalų, išmok būti pasiruošęs ir rask tvirtovės lobį!',fort:'KAUNO TVIRTOVĖ',streets:'Gatvių pavadinimai žemėlapyje rodomi lietuviškai, nes tai tikri vietovių pavadinimai.',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
 styles:['Trumpi','Ilgi','Garbanoti','Kuodas'],accs:['Nieko','Kepurė','Akiniai','Lankelis'],
 kit:'Kuprinė',facts:'Užrašai',tmap:'Lobio žemėlapis',piece:'Radai žemėlapio gabalą',tmapT:'Senasis tvirtovės žemėlapis',tmapS:'Kiekvienoje misijų slėptuvėje paslėptas vienas gabalas. Surink visus 12 ir rask lobį!',treasure:'Lobis rastas!',treasureTxt:'Tvirtovės sargų lobis yra ne auksas, o žinios ir pilna kuprinė. Dabar tu žinai, kaip apsaugoti save ir kitus. Tu tikras Kauno lobių ieškotojas!',hunt:'Šioje slėptuvėje paslėptas žemėlapio gabalas. Įveik užduotis ir jį rasi!',team:'Žaidėjai',about:'Apie',lang:'EN',
 legendM:'Žemėlapio gabalas',legendS:'Priedanga',legendD:'Atlikta',
@@ -198,7 +207,7 @@ aboutHtml:`<p>Žaidimas skirtas 7–14 metų vaikams. Jis moko ramiai: kur yra p
 <p class="small">Šaltiniai: PAGD duomenys open.geodata.gov.lt; lt72.lt; bendrasis pagalbos numeris 112.</p>`,
 reset:'Pradėti iš naujo (ištrinti visus žaidėjus)',sure:'Tikrai ištrinti? Paspausk dar kartą.'},
 en:{start:'A game about getting ready for emergencies, calmly and smartly. Explore the map of Kaunas, complete missions at real shelters and collect your survival backpack.',
-players:'Players',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',bgc:'Background',accT:'Extras',accN:['Glasses','Hair bow','Eye patch','Bow tie','Acorn cap','Party hat','Headphones','Red scarf','Blue scarf','Green scarf','Yellow scarf','Purple scarf'],here:'You are here',near:'Nearest shelter',far:'Looks like you are not in Kaunas, so we show the city centre.',geoNo:'Could not find your location. Allow the browser to use your location in Settings.',dist:'From you',locate:'Where am I?',edit:'Edit',menu:'Menu',cont:'Continue',begin:'Start',gameT:'Kaunas Treasure Hunters',intro:'Over 100 years ago Kaunas was a fortress. Its guards hid an old map in the city’s shelters. Find all 12 pieces, learn to be prepared and discover the fortress treasure!',fort:'KAUNAS FORTRESS',streets:'Street names on the map stay in Lithuanian because they are the real place names.',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
+players:'Players',distQ:'Which part of Kaunas do you live in?',distNo:'Rather not say',schQ:'Which school do you go to?',schNo:'Other / rather not say',privNote:'We use this to pick the nearest shelters for your missions. It stays only on your phone.',geoT:'Can we see where you are?',geoWhy:'We will show you and the nearest shelter on the map. Your location is never sent anywhere – it stays only on your phone.',geoYes:'Allow',geoLater:'Not now',geoHelpT:'How to turn on location',geoHelp:'Your phone did not let the game see your location. Ask a grown-up to help:',geoIos:['Open Settings → Privacy & Security → Location Services and turn it on.','In the same place choose Safari Websites → “While Using the App”.','Back in the game, tap aA in the Safari address bar → Website Settings → Location → Allow.'],geoAnd:['Swipe down the top menu and turn on Location.','In Chrome, tap the lock icon in the address bar → Permissions → Location → Allow.','Reload the page.'],tryAgain:'Try again',close2:'Close',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',bgc:'Background',accT:'Extras',accN:['Glasses','Hair bow','Eye patch','Bow tie','Acorn cap','Party hat','Headphones','Red scarf','Blue scarf','Green scarf','Yellow scarf','Purple scarf'],here:'You are here',near:'Nearest shelter',far:'Looks like you are not in Kaunas, so we show the city centre.',geoNo:'Could not find your location. Allow the browser to use your location in Settings.',dist:'From you',locate:'Where am I?',edit:'Edit',menu:'Menu',cont:'Continue',begin:'Start',gameT:'Kaunas Treasure Hunters',intro:'Over 100 years ago Kaunas was a fortress. Its guards hid an old map in the city’s shelters. Find all 12 pieces, learn to be prepared and discover the fortress treasure!',fort:'KAUNAS FORTRESS',streets:'Street names on the map stay in Lithuanian because they are the real place names.',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
 styles:['Short','Long','Curly','Bun'],accs:['None','Cap','Glasses','Headband'],
 kit:'Backpack',facts:'Notes',tmap:'Treasure map',piece:'You found map piece',tmapT:'The old fortress map',tmapS:'One piece is hidden at each mission shelter. Collect all 12 and find the treasure!',treasure:'Treasure found!',treasureTxt:'The fortress guards’ treasure isn’t gold. It’s knowledge and a full backpack. Now you know how to keep yourself and others safe. You are a true Kaunas treasure hunter!',hunt:'A map piece is hidden in this shelter. Complete the tasks to find it!',team:'Players',about:'About',lang:'LT',
 legendM:'Map piece',legendS:'Shelter',legendD:'Done',
@@ -255,35 +264,35 @@ const sign=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${SIGN[k]}</svg>`;
 /* ---------- missions ---------- */
 const M=[
 {s:43,item:'flashlight',
- lt:{t:'Geltonas ženklas',st:'Sveikas! Aš ežiukas Dyglys, tavo gidas. Netoli Įgulos bažnyčios yra priedanga. Pirmiausia išmokime, kaip atpažinti priedangą iš toli.',f:'Priedangą žymi geltonas kvadratas su užrašu „PRIEDANGA“. Ji skirta trumpai, kelias valandas, pasislėpti.'},
- en:{t:'The yellow sign',st:'Hi! I\u2019m Spike the hedgehog, your guide. There is a shelter near the Garrison Church. First, let\u2019s learn how to spot a shelter from far away.',f:'A shelter (priedanga) is marked with a yellow square that says “PRIEDANGA”. It is for hiding for a short time, a few hours.'},
+ lt:{t:'Geltonas ženklas',st:'Sveikas! Aš ežiukas Dyglys, tavo gidas. Čia, visai netoli tavęs, yra priedanga. Pirmiausia išmokime, kaip atpažinti priedangą iš toli.',f:'Priedangą žymi geltonas kvadratas su užrašu „PRIEDANGA“. Ji skirta trumpai, kelias valandas, pasislėpti.'},
+ en:{t:'The yellow sign',st:'Hi! I\u2019m Spike the hedgehog, your guide. There is a shelter right here, close to you. First, let\u2019s learn how to spot a shelter from far away.',f:'A shelter (priedanga) is marked with a yellow square that says “PRIEDANGA”. It is for hiding for a short time, a few hours.'},
  q:[{sign:1,lt:['Kuris ženklas žymi priedangą?'],en:['Which sign marks a shelter?'],a:['pr','cross','exit','kas'],c:0,
      why:{lt:'Teisingai! Geltonas kvadratas su užrašu „PRIEDANGA“.',en:'Yes! A yellow square with the word “PRIEDANGA”.'}},
     {lt:['Kam skirta priedanga?','Trumpai, kelias valandas pasislėpti nuo pavojaus','Gyventi joje kelis mėnesius','Žaisti slėpynių'],en:['What is a shelter for?','Hiding from danger for a short time, a few hours','Living there for months','Playing hide and seek'],c:0,
      why:{lt:'Priedanga apsaugo trumpam, kol praeis pavojus.',en:'A shelter keeps you safe for a short time, until the danger passes.'}}]},
 {s:9,item:'radio',
- lt:{t:'Spalvoti pranešimai',st:'Ši požeminė perėja centre atvira visą parą. Pavojaus metu telefonai gauna perspėjimo pranešimus. Jie būna skirtingų spalvų.',f:'Gavus raudoną pranešimą, nedelsiant eik į artimiausią saugią vietą ar priedangą. Pavojus baigiasi tik tada, kai gaunamas baltas pranešimas.'},
- en:{t:'Coloured alerts',st:'This underpass in the city centre is open 24/7. In danger, phones get warning messages. They come in different colours.',f:'When a red alert comes, go to the nearest safe place or shelter right away. The danger is over only when a white message arrives.'},
+ lt:{t:'Spalvoti pranešimai',st:'Kai kurios priedangos, pavyzdžiui, požeminės perėjos, atviros visą parą. Pavojaus metu telefonai gauna perspėjimo pranešimus. Jie būna skirtingų spalvų.',f:'Gavus raudoną pranešimą, nedelsiant eik į artimiausią saugią vietą ar priedangą. Pavojus baigiasi tik tada, kai gaunamas baltas pranešimas.'},
+ en:{t:'Coloured alerts',st:'Some shelters, like underpasses, are open 24/7. In danger, phones get warning messages. They come in different colours.',f:'When a red alert comes, go to the nearest safe place or shelter right away. The danger is over only when a white message arrives.'},
  q:[{lt:['Telefone pasirodė raudonas pranešimas „Oro pavojus“. Ką darai?','Kartu su suaugusiaisiais iškart einu į artimiausią saugią vietą','Išeinu į lauką pažiūrėti','Žaidžiu toliau'],en:['A red “Air raid alert” message appears on the phone. What do you do?','Go straight to the nearest safe place with the adults','Go outside to look','Keep playing'],c:0,
      why:{lt:'Raudonas pranešimas reiškia: nedelsk, eik į saugią vietą ir vykdyk nurodymus.',en:'Red means: don\u2019t wait, go to a safe place and follow the instructions.'}},
     {lt:['Kaip sužinoti, kad pavojus baigėsi?','Ateina baltas pranešimas','Kai pasidaro tylu','Po 10 minučių'],en:['How do you know the danger is over?','A white message arrives','When it gets quiet','After 10 minutes'],c:0,
      why:{lt:'Tik baltas pranešimas reiškia, kad pavojaus nebėra. Iki tol liekame saugioje vietoje.',en:'Only a white message means the danger is over. Until then we stay in the safe place.'}}]},
 {s:18,item:'water',
- lt:{t:'Kuprinė 72 valandoms',st:'Po maniežu yra viena didžiausių priedangų Kaune, joje telpa daugiau nei 4000 žmonių! Čia pasiruošime kuprinę.',f:'Šeima turi turėti atsargų bent 72 valandoms (3 paroms): vandens, maisto, žibintuvėlį, vaistinėlę, dokumentų kopijas, šiltų drabužių.'},
- en:{t:'The 72-hour backpack',st:'Under the athletics arena is one of the biggest shelters in Kaunas, with room for more than 4,000 people! Let\u2019s pack a backpack here.',f:'Every family should have supplies for at least 72 hours (3 days): water, food, a flashlight, a first aid kit, document copies and warm clothes.'},
+ lt:{t:'Kuprinė 72 valandoms',st:'Kortelėje matai, kiek žmonių telpa šioje priedangoje. Didžiausiose Kauno priedangose telpa tūkstančiai! Čia pasiruošime kuprinę.',f:'Šeima turi turėti atsargų bent 72 valandoms (3 paroms): vandens, maisto, žibintuvėlį, vaistinėlę, dokumentų kopijas, šiltų drabužių.'},
+ en:{t:'The 72-hour backpack',st:'The card shows how many people fit in this shelter. The biggest shelters in Kaunas hold thousands! Let\u2019s pack a backpack here.',f:'Every family should have supplies for at least 72 hours (3 days): water, food, a flashlight, a first aid kit, document copies and warm clothes.'},
  q:[{pack:['water','plant','food','flashlight','tv','firstaid','skates','docs','lamp','blanket'],need:['water','food','flashlight','firstaid','docs','blanket']},
     {lt:['Kodėl kuprinė ruošiama 72 valandoms?','Gelbėtojai gali būti užimti, todėl šeima turi apsieiti pati bent 3 dienas','Nes taip gražiau skamba','Nes po 3 dienų baigiasi mokslo metai'],en:['Why do we pack for 72 hours?','Rescuers may be busy, so a family should manage on its own for at least 3 days','Because it sounds nice','Because school ends in 3 days'],c:0,
      why:{lt:'Taip! Per pirmas dienas pagalbos tarnybos padeda tiems, kam labiausiai reikia.',en:'Yes! In the first days, rescuers help those who need it most.'}}]},
 {s:47,item:'blanket',
- lt:{t:'Saugi vieta namuose',st:'Prie „Saulės“ gimnazijos yra priedanga. Bet kartais iki priedangos per toli. Tada reikia žinoti saugiausią vietą namuose.',f:'Dviejų sienų taisyklė: tarp tavęs ir lauko turi būti bent dvi sienos. Venk langų, balkonų ir liftų.'},
- en:{t:'A safe spot at home',st:'There is a shelter at the “Saulė” school. But sometimes a shelter is too far. Then you need to know the safest place at home.',f:'The two-wall rule: keep at least two walls between you and the outside. Stay away from windows, balconies and lifts.'},
+ lt:{t:'Saugi vieta namuose',st:'Ši priedanga netoli tavęs. Bet kartais iki priedangos per toli. Tada reikia žinoti saugiausią vietą namuose.',f:'Dviejų sienų taisyklė: tarp tavęs ir lauko turi būti bent dvi sienos. Venk langų, balkonų ir liftų.'},
+ en:{t:'A safe spot at home',st:'This shelter is near you. But sometimes a shelter is too far. Then you need to know the safest place at home.',f:'The two-wall rule: keep at least two walls between you and the outside. Stay away from windows, balconies and lifts.'},
  q:[{lt:['Kur namuose saugiausia?','Koridoriuje ar vonios kambaryje be langų','Prie didelio lango','Balkone'],en:['Where is the safest place at home?','A hallway or bathroom with no windows','Next to a big window','On the balcony'],c:0,
      why:{lt:'Vieta be langų, kur tarp tavęs ir lauko yra bent dvi sienos.',en:'A place without windows, with at least two walls between you and the outside.'}},
     {lt:['Kur slėptis NEREIKĖTŲ?','Lifte','Rūsyje','Koridoriuje be langų'],en:['Where should you NOT hide?','In a lift','In a basement','In a hallway without windows'],c:0,
      why:{lt:'Liftas gali sustoti. Visada lipk laiptais.',en:'A lift can get stuck. Always take the stairs.'}}]},
 {s:33,item:'whistle',
- lt:{t:'Kelyje',st:'Aleksote, Europos prospekte, yra buvusi slėptuvė, atvira visą parą. Ką daryti, jei perspėjimas užklumpa lauke?',f:'Lauke neužsibūk atviroje vietoje: eik į artimiausią pastatą ar priedangą. Automobilis nėra priedanga.'},
- en:{t:'On the way',st:'In Aleksotas, on Europos Avenue, there is a former bunker that is open 24/7. What if an alert comes while you are outside?',f:'Outside, don\u2019t stay in open spaces: go into the nearest building or shelter. A car is not a shelter.'},
+ lt:{t:'Kelyje',st:'Pakeliui į priedangą svarbu žinoti, ką daryti. Ką daryti, jei perspėjimas užklumpa lauke?',f:'Lauke neužsibūk atviroje vietoje: eik į artimiausią pastatą ar priedangą. Automobilis nėra priedanga.'},
+ en:{t:'On the way',st:'On the way to a shelter it helps to know what to do. What if an alert comes while you are outside?',f:'Outside, don\u2019t stay in open spaces: go into the nearest building or shelter. A car is not a shelter.'},
  q:[{lt:['Esi lauke ir gauni raudoną pranešimą. Ką darai?','Greitai einu į artimiausią pastatą ar priedangą','Lieku aikštės viduryje','Bėgu namo per visą miestą'],en:['You are outside and a red alert comes. What do you do?','Quickly go into the nearest building or shelter','Stay in the middle of the square','Run home across the whole city'],c:0,
      why:{lt:'Artimiausia saugi vieta yra geriausia.',en:'The nearest safe place is the best one.'}},
     {lt:['Šeima važiuoja automobiliu. Ar automobilis yra priedanga?','Ne. Reikia sustoti saugioje vietoje ir eiti į pastatą','Taip, tereikia užrakinti dureles','Taip, jei važiuoji greitai'],en:['Your family is driving. Is a car a shelter?','No. Stop in a safe spot and go into a building','Yes, just lock the doors','Yes, if you drive fast'],c:0,
@@ -291,49 +300,49 @@ const M=[
     {lt:['Netoliese garsiai sudundėjo, o pastato šalia nėra. Ką darai?','Atsigulu ant žemės ir rankomis prisidengiu galvą ir kaklą','Stoviu ir filmuoju','Lipu į medį'],en:['There is a loud bang nearby and no building close. What do you do?','Lie down on the ground and cover my head and neck with my hands','Stand and film it','Climb a tree'],c:0,
      why:{lt:'Gulint ir prisidengus galvą saugiau.',en:'Lying down and covering your head is safer.'}}]},
 {s:21,item:'comfort',
- lt:{t:'Ramybė priedangoje',st:'Prie „Rasos“ gimnazijos yra didelė priedanga. Priedangoje gali tekti palaukti. Tai normalu jaustis neramiai. Išmokime nusiraminti.',f:'Jei neramu, kvėpuok lėtai: įkvėpk skaičiuodamas iki 4, iškvėpk iki 4. Pasakyk suaugusiajam, kaip jautiesi.'},
- en:{t:'Calm in the shelter',st:'There is a big shelter at the “Rasos” school. In a shelter you may need to wait. It is normal to feel worried. Let\u2019s learn how to calm down.',f:'If you feel worried, breathe slowly: in for 4, out for 4. Tell an adult how you feel.'},
+ lt:{t:'Ramybė priedangoje',st:'Priedangoje gali tekti palaukti. Tai normalu jaustis neramiai. Išmokime nusiraminti.',f:'Jei neramu, kvėpuok lėtai: įkvėpk skaičiuodamas iki 4, iškvėpk iki 4. Pasakyk suaugusiajam, kaip jautiesi.'},
+ en:{t:'Calm in the shelter',st:'In a shelter you may need to wait. It is normal to feel worried. Let\u2019s learn how to calm down.',f:'If you feel worried, breathe slowly: in for 4, out for 4. Tell an adult how you feel.'},
  q:[{breath:1},
     {lt:['Kas padeda priedangoje?','Būti kartu, klausyti suaugusiųjų, žaisti ramius žaidimus','Bėgioti vienam po visą priedangą','Išeiti niekam nepasakius'],en:['What helps in a shelter?','Staying together, listening to adults, playing quiet games','Running around alone','Leaving without telling anyone'],c:0,
      why:{lt:'Kartu ramiau. Knyga ar stalo žaidimas padeda laukti.',en:'Together is calmer. A book or a board game helps the time pass.'}}]},
 {s:41,item:'contacts',
- lt:{t:'Šeimos planas',st:'Šilainiuose, prie Šv. Roko mokyklos, yra didelė priedanga. Šeimos nariai ne visada būna kartu, todėl svarbu susitarti iš anksto.',f:'Išmok mintinai bent vieno iš tėvų telefono numerį ir savo adresą. Susitarkite šeimoje, kur susitiksite.'},
- en:{t:'Family plan',st:'In Šilainiai, at St Roch\u2019s school, there is a big shelter. Family members are not always together, so it is important to agree on a plan in advance.',f:'Learn at least one parent\u2019s phone number and your address by heart. Agree as a family where you will meet.'},
+ lt:{t:'Šeimos planas',st:'Šeimos nariai ne visada būna kartu, todėl svarbu susitarti iš anksto.',f:'Išmok mintinai bent vieno iš tėvų telefono numerį ir savo adresą. Susitarkite šeimoje, kur susitiksite.'},
+ en:{t:'Family plan',st:'Family members are not always together, so it is important to agree on a plan in advance.',f:'Learn at least one parent\u2019s phone number and your address by heart. Agree as a family where you will meet.'},
  q:[{lt:['Ką verta mokėti mintinai?','Tėvų telefono numerį ir savo adresą','Visų filmų pavadinimus','Kaimyno šuns vardą'],en:['What is worth knowing by heart?','A parent\u2019s phone number and your address','The names of all films','The neighbour\u2019s dog\u2019s name'],c:0,
      why:{lt:'Telefonas gali išsikrauti, o atmintis ne.',en:'A phone battery can run out, your memory won\u2019t.'}},
     {lt:['Šeima yra skirtingose vietose. Kas padės susitikti?','Iš anksto sutarta susitikimo vieta','Ilgai ieškoti vienas kito','Nieko nedaryti'],en:['Your family is in different places. What helps you meet up?','A meeting place agreed in advance','Searching for each other for a long time','Doing nothing'],c:0,
      why:{lt:'Aptarkite tai prie vakarienės jau šiandien!',en:'Talk about it at dinner today!'}}]},
 {s:25,item:'docs',
- lt:{t:'Ką pasiimti skubant',st:'Panemunėje, prie Prezidento Antano Smetonos gimnazijos, yra priedanga. Kai reikia skubėti, imame tik svarbiausius daiktus.',f:'Jei tai neužtruks: telefonas, įkroviklis ar išorinė baterija, asmens dokumentas, būtiniausi vaistai, geriamasis vanduo.'},
- en:{t:'Grab and go',st:'In Panemunė, at President Antanas Smetona school, there is a shelter. When you must hurry, take only the most important things.',f:'If it won\u2019t take long: phone, charger or power bank, ID document, essential medicines, drinking water.'},
+ lt:{t:'Ką pasiimti skubant',st:'Kai reikia skubėti, imame tik svarbiausius daiktus.',f:'Jei tai neužtruks: telefonas, įkroviklis ar išorinė baterija, asmens dokumentas, būtiniausi vaistai, geriamasis vanduo.'},
+ en:{t:'Grab and go',st:'When you must hurry, take only the most important things.',f:'If it won\u2019t take long: phone, charger or power bank, ID document, essential medicines, drinking water.'},
  q:[{lt:['Turi tik minutę. Ką imi?','Telefoną, įkroviklį, dokumentą, vaistus ir vandens','Visus žaislus','Nieko, svarbiausia greitai'],en:['You only have a minute. What do you take?','Phone, charger, ID, medicines and water','All my toys','Nothing, speed is all that matters'],c:0,
      why:{lt:'Šie daiktai svarbiausi. Bet jei nėra laiko, pirmiausia saugumas.',en:'These are the key things. But if there is no time, safety comes first.'}},
     {lt:['Jau esi priedangoje ir prisiminei pamirštą daiktą. Ar grįžti?','Ne. Lieku saugioje vietoje','Taip, greitai nubėgsiu','Pasiųsiu mažąjį brolį'],en:['You are already in the shelter and remember something you forgot. Go back?','No. I stay in the safe place','Yes, I\u2019ll run quickly','I\u2019ll send my little brother'],c:0,
      why:{lt:'Daiktai nėra tokie svarbūs kaip tu.',en:'Things are never as important as you.'}}]},
 {s:14,item:'food',
- lt:{t:'Mėlynas trikampis',st:'Prie „Nemuno“ mokyklos yra priedanga. Yra ir kitokių apsaugos vietų: kolektyvinės apsaugos statiniai. Jie turi savo ženklą.',f:'Kolektyvinės apsaugos statinį žymi mėlynas trikampis oranžiniame fone. Ten galima būti kelias dienas ir gauti pagalbą.'},
- en:{t:'The blue triangle',st:'There is a shelter at the “Nemunas” school. There are other protective places too: collective protection buildings. They have their own sign.',f:'A collective protection building is marked with a blue triangle on an orange background. People can stay there for several days and get help.'},
+ lt:{t:'Mėlynas trikampis',st:'Be priedangų, yra ir kitokių apsaugos vietų: kolektyvinės apsaugos statiniai. Jie turi savo ženklą.',f:'Kolektyvinės apsaugos statinį žymi mėlynas trikampis oranžiniame fone. Ten galima būti kelias dienas ir gauti pagalbą.'},
+ en:{t:'The blue triangle',st:'Besides shelters, there are other protective places too: collective protection buildings. They have their own sign.',f:'A collective protection building is marked with a blue triangle on an orange background. People can stay there for several days and get help.'},
  q:[{sign:1,lt:['Kuris ženklas žymi kolektyvinės apsaugos statinį?'],en:['Which sign marks a collective protection building?'],a:['cross','kas','pr','exit'],c:1,
      why:{lt:'Taip! Mėlynas trikampis oranžiniame fone. Tai tarptautinis civilinės saugos ženklas.',en:'Yes! A blue triangle on orange. It is the international civil protection sign.'}},
     {lt:['Kuo kolektyvinės apsaugos statinys skiriasi nuo priedangos?','Ten galima būti kelias dienas ir gauti pagalbą','Ten yra baseinas','Niekuo'],en:['How is a collective protection building different from a shelter?','You can stay for several days and get help','It has a swimming pool','No difference'],c:0,
      why:{lt:'Priedanga skirta kelioms valandoms, o kolektyvinės apsaugos statinys ilgesniam laikui.',en:'A shelter is for a few hours; a collective protection building is for longer.'}}]},
 {s:45,item:'powerbank',
- lt:{t:'Patikima informacija',st:'Vilijampolėje, prie Suzuki progimnazijos, yra priedanga. Pavojaus metu sklinda daug gandų. Kaip atskirti tiesą?',f:'Tikėk tik oficialia informacija: perspėjimo pranešimais telefone, LT72.lt, LRT radiju ir televizija. Gąsdinančius gandus parodyk suaugusiajam ir nesiuntinėk toliau.'},
- en:{t:'Trusted information',st:'In Vilijampolė, at the Suzuki school, there is a shelter. In a crisis, lots of rumours spread. How do you tell what is true?',f:'Trust only official information: phone alerts, LT72.lt, LRT radio and TV. Show scary rumours to an adult and don\u2019t forward them.'},
+ lt:{t:'Patikima informacija',st:'Pavojaus metu sklinda daug gandų. Kaip atskirti tiesą?',f:'Tikėk tik oficialia informacija: perspėjimo pranešimais telefone, LT72.lt, LRT radiju ir televizija. Gąsdinančius gandus parodyk suaugusiajam ir nesiuntinėk toliau.'},
+ en:{t:'Trusted information',st:'In a crisis, lots of rumours spread. How do you tell what is true?',f:'Trust only official information: phone alerts, LT72.lt, LRT radio and TV. Show scary rumours to an adult and don\u2019t forward them.'},
  q:[{lt:['Kur rasti patikimos informacijos?','Oficialiuose pranešimuose, LT72.lt, LRT radijuje','Nepažįstamo žmogaus žinutėje','Spėlioti pačiam'],en:['Where do you find trusted information?','Official alerts, LT72.lt, LRT radio','A message from a stranger','Guess on my own'],c:0,
      why:{lt:'Oficialūs šaltiniai tikrina informaciją.',en:'Official sources check their information.'}},
     {lt:['Draugas atsiuntė gąsdinantį vaizdo įrašą iš nežinomo šaltinio. Ką darai?','Parodau suaugusiajam ir nesiunčiu toliau','Persiunčiu visai klasei','Žiūriu jį vienas vėl ir vėl'],en:['A friend sends you a scary video from an unknown source. What do you do?','Show an adult and don\u2019t forward it','Send it to the whole class','Watch it alone again and again'],c:0,
      why:{lt:'Taip saugai ir save, ir draugus.',en:'That protects you and your friends.'}}]},
 {s:11,item:'hygiene',
- lt:{t:'Padėk kitiems',st:'Dainavoje, prie Kauno kolegijos bendrabučio, yra priedanga. Kartu mes stipresni. Pagalvokime, kam gali prireikti pagalbos.',f:'Pasirūpink tais, kam sunkiau: mažesniais vaikais, senjorais, augintiniais. Pasakyk suaugusiajam, jei kam reikia pagalbos.'},
- en:{t:'Help others',st:'In Dainava, at the Kaunas College dormitory, there is a shelter. Together we are stronger. Let\u2019s think about who might need help.',f:'Look after those who find it harder: younger children, older people, pets. Tell an adult if someone needs help.'},
+ lt:{t:'Padėk kitiems',st:'Kartu mes stipresni. Pagalvokime, kam gali prireikti pagalbos.',f:'Pasirūpink tais, kam sunkiau: mažesniais vaikais, senjorais, augintiniais. Pasakyk suaugusiajam, jei kam reikia pagalbos.'},
+ en:{t:'Help others',st:'Together we are stronger. Let\u2019s think about who might need help.',f:'Look after those who find it harder: younger children, older people, pets. Tell an adult if someone needs help.'},
  q:[{lt:['Kaimynė močiutė vaikšto lėtai. Pasigirdo perspėjimas. Ką darai?','Pasakau suaugusiesiems ir kartu padedame jai nueiti į saugią vietą','Nieko, ji susitvarkys','Bėgu pirmas ir nežiūriu atgal'],en:['An elderly neighbour walks slowly. An alert sounds. What do you do?','Tell the adults and help her get to safety together','Nothing, she\u2019ll manage','Run ahead without looking back'],c:0,
      why:{lt:'Pagalba kitiems daro mus visus saugesnius.',en:'Helping others makes everyone safer.'}},
     {lt:['Mažasis brolis išsigando. Kaip padėti?','Paimu už rankos, kalbu ramiai, kvėpuojame kartu','Pasakau, kad nebūtų mažylis','Paleidžiu garsią muziką'],en:['Your little brother is scared. How can you help?','Hold his hand, talk calmly, breathe together','Tell him not to be a baby','Play loud music'],c:0,
      why:{lt:'Ramus balsas ir buvimas šalia labai padeda.',en:'A calm voice and being close help a lot.'}}]},
 {s:0,item:'firstaid',
- lt:{t:'Skambutis 112',st:'Aleksote, prie Prezidento Valdo Adamkaus gimnazijos, yra priedanga. Paskutinė misija: išmokime pasikviesti pagalbą.',f:'Bendrasis pagalbos numeris yra 112. Pasakyk, kas atsitiko, kur esi ir kas tu. Neišjunk telefono, kol to nepaprašys.'},
- en:{t:'Calling 112',st:'In Aleksotas, at President Valdas Adamkus school, there is a shelter. Final mission: let\u2019s learn how to call for help.',f:'The emergency number is 112. Say what happened, where you are and who you are. Don\u2019t hang up until they tell you to.'},
+ lt:{t:'Skambutis 112',st:'Paskutinė misija: išmokime pasikviesti pagalbą.',f:'Bendrasis pagalbos numeris yra 112. Pasakyk, kas atsitiko, kur esi ir kas tu. Neišjunk telefono, kol to nepaprašys.'},
+ en:{t:'Calling 112',st:'Final mission: let\u2019s learn how to call for help.',f:'The emergency number is 112. Say what happened, where you are and who you are. Don\u2019t hang up until they tell you to.'},
  q:[{lt:['Kokiu numeriu kviesti pagalbą Lietuvoje?','112','911','123'],en:['Which number do you call for help in Lithuania?','112','911','123'],c:0,
      why:{lt:'112 veikia visoje Europoje, net ir be pinigų sąskaitoje.',en:'112 works across Europe.'}},
     {lt:['Ką svarbu pasakyti paskambinus?','Kas atsitiko, kur esu ir kas aš','Tik savo vardą','Nieko, iškart padėti ragelį'],en:['What should you say when you call?','What happened, where I am and who I am','Only my name','Nothing, hang up straight away'],c:0,
@@ -440,7 +449,8 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 let draft=null;
 function renderPlayers(){
  const t=L(),me=S.players[0],sy=$('#s-players').scrollTop;
- if(!draft)draft=me?{name:me.name,a:me.a&&me.a.kind?{...me.a,acc:{...(me.a.acc||{})}}:{kind:'girl',c:0}}:{name:'',a:{kind:'girl',acc:{scarf0:true}}};
+ if(!draft)draft=me?{name:me.name,dist:me.dist||'',school:me.school,a:me.a&&me.a.kind?{...me.a,acc:{...(me.a.acc||{})}}:{kind:'girl',c:0}}:{name:'',dist:'',school:null,a:{kind:'girl',acc:{scarf0:true}}};
+ const sch=draft.dist?schoolsIn(draft.dist):[];
  const a=draft.a;
  $('#s-players').innerHTML=`<div class="wrap">
  <div class="top"><h2 style="font-size:34px;color:var(--deep)">${t.me}</h2><button class="btn2" id="langSw">${t.lang}</button></div>
@@ -451,53 +461,101 @@ function renderPlayers(){
  <span class="lbl">${t.accT}</span><div class="row">${ACCS.map((k,i)=>`<button class="accb ${a.acc&&a.acc[k]?'sel':''}" data-acc="${k}" aria-pressed="${!!(a.acc&&a.acc[k])}" aria-label="${t.accN[i]}"><svg viewBox="0 0 40 30" width="40" height="30">${ACCI[k]}</svg></button>`).join('')}</div>
  <span class="lbl">${t.bgc}</span><div class="row">${BGS.map((c,i)=>`<button class="opt ${(a.bg|0)===i?'sel':''}" style="background:${c}" data-bg="${i}" aria-label="${t.bgc} ${i+1}"></button>`).join('')}</div>
  <label class="lbl" for="pname">${t.name}</label><input id="pname" maxlength="16" value="${esc(draft.name)}" autocomplete="off">
+ <span class="lbl">${t.distQ}</span><div class="row">${DISTS.map((d,i)=>`<button class="chip ${draft.dist===d?'sel':''}" data-dist="${d}" aria-pressed="${draft.dist===d}">${DISTN[S.lang||'lt'][i]}</button>`).join('')}<button class="chip ${!draft.dist?'sel':''}" data-dist="" aria-pressed="${!draft.dist}">${t.distNo}</button></div>
+ ${draft.dist?`<label class="lbl" for="psch">${t.schQ}</label><select id="psch"><option value="">${t.schNo}</option>${sch.map(([i,s])=>`<option value="${i}" ${draft.school===i?'selected':''}>${esc(schoolName(s[0]))}</option>`).join('')}</select>`:''}
+ <div class="small">🔒 ${t.privNote}</div>
  </div>
  <button class="btn" id="go" style="font-size:20px">${t.play}</button></div>`;
  $('#s-players').scrollTop=sy;
  $('#langSw').onclick=()=>{S.lang=S.lang==='lt'?'en':'lt';persist();document.documentElement.lang=S.lang;renderPlayers()};
  $('#pname').oninput=e=>draft.name=e.target.value;
+ document.querySelectorAll('[data-dist]').forEach(b=>b.onclick=()=>{draft.dist=b.dataset.dist;draft.school=null;renderPlayers()});
+ if($('#psch'))$('#psch').onchange=e=>{draft.school=e.target.value===''?null:+e.target.value};
  document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{draft.a.kind=b.dataset.kind;renderPlayers()});
  document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{draft.a.bg=+b.dataset.bg;renderPlayers()});
  document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;draft.a.acc={...(draft.a.acc||{})};draft.a.acc[k]=!draft.a.acc[k];if(draft.a.acc[k]&&k.startsWith('scarf'))SC.forEach((c,j)=>{if('scarf'+j!==k)draft.a.acc['scarf'+j]=false});if(draft.a.acc[k]&&k==='acorn')draft.a.acc.party=false;if(draft.a.acc[k]&&k==='party')draft.a.acc.acorn=false;renderPlayers()});
  $('#go').onclick=()=>{const nm=draft.name.trim()||KN[S.lang||'lt'][KINDS.indexOf(draft.a.kind)];
   if(me){me.name=nm;me.a={...draft.a}}else S.players=[{id:'p'+Date.now().toString(36),name:nm,a:{...draft.a},xp:0,kit:[],done:[],seen:[]}];
-  S.players=S.players.slice(0,1);S.team=[S.players[0].id];draft=null;persist();show('s-map')};
+  S.players=S.players.slice(0,1);S.team=[S.players[0].id];const P=S.players[0],ch=(P.dist||'')!==draft.dist||(P.school==null?null:P.school)!==(draft.school==null?null:draft.school);P.dist=draft.dist||'';P.school=draft.school==null?null:draft.school;if(ch||!P.ms){assignMissions(P);fitMis=true}draft=null;persist();if(LM)drawMap();show('s-map')};
 }
 /* ---------- map (Leaflet + OpenStreetMap) ---------- */
 const LF=window.L;
-const MI=Object.fromEntries(M.map((m,i)=>[m.s,i]));
-let LM=null,markers=[];
+let MI={};
+const msOf=m=>{const p=S.players[0];return p&&p.ms&&p.ms[m]!=null?p.ms[m]:M[m].s};
+function calcMI(){MI={};M.forEach((m,i)=>MI[msOf(i)]=i)}
+calcMI();
+/* districts & schools */
+const DISTS=['Aleksoto','Centro–Žaliakalnio','Dainavos','Eigulių','Panemunės–Šančių','Petrašiūnų–Gričiupio','Šilainių','Vilijampolės'];
+const DISTN={lt:['Aleksotas','Centras, Žaliakalnis','Dainava','Eiguliai, Kalniečiai','Panemunė, Šančiai','Petrašiūnai, Gričiupis','Šilainiai','Vilijampolė'],en:['Aleksotas','Centre, Žaliakalnis','Dainava','Eiguliai, Kalniečiai','Panemunė, Šančiai','Petrašiūnai, Gričiupis','Šilainiai','Vilijampolė']};
+const isSchool=n=>/gimnazij|mokykl|licėj|progimnazij/i.test(n)&&!/universitet|kolegij|mokymo centr|sporto mokykl|technologijų mokymo/i.test(n);
+const schoolName=n=>n.replace(/ (pastato |administracinio pastato |mokymo korpuso pastato |pagalbinio pastato )?(rūsys|pusrūsis|cokolinis aukštas)$/,'').replace(/^Kauno /,'').replace(/progimnazijos$/,'progimnazija').replace(/gimnazijos$/,'gimnazija').replace(/mokyklos$/,'mokykla').replace(/pradinės mokykla$/,'pradinė mokykla').replace(/licėjaus$/,'licėjus');
+function schoolsIn(d){const seen=new Set();return SH.map((s,i)=>[i,s]).filter(([i,s])=>s[2]===d&&isSchool(s[0])).filter(([i,s])=>{const k=schoolName(s[0]);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>schoolName(a[1][0]).replace(/"/g,'').localeCompare(schoolName(b[1][0]).replace(/"/g,''),'lt'))}
+function assignMissions(p){
+ if(!p.dist&&p.school==null){delete p.ms;calcMI();return}
+ let c;if(p.school!=null){const s=SH[p.school];c=[s[6],s[5]]}else{const ds=SH.filter(s=>s[2]===p.dist);c=[ds.reduce((a,s)=>a+s[6],0)/ds.length,ds.reduce((a,s)=>a+s[5],0)/ds.length]}
+ const ban=new Set(SH.map((s,i)=>/IX fortas/.test(s[0])?i:-1).filter(i=>i>=0));
+ const cand=SH.map((s,i)=>[i,distM(c[0],c[1],s[6],s[5])]).filter(([i])=>!ban.has(i)).sort((a,b)=>a[1]-b[1]);
+ const pick=[];if(p.school!=null)pick.push(p.school);
+ for(const[i]of cand){if(pick.length>=12)break;if(pick.includes(i))continue;const s=SH[i];if(pick.some(j=>distM(SH[j][6],SH[j][5],s[6],s[5])<120))continue;pick.push(i)}
+ for(const[i]of cand){if(pick.length>=12)break;if(!pick.includes(i))pick.push(i)}
+ p.ms=pick;calcMI()}
+let LM=null,markers=[],fitMis=true;
 function pinHtml(i){const m=MI[i],tp=teamP();
  if(m!==undefined){const d=tp.some(p=>p.done.includes(m));
   return `<svg viewBox="-20 -42 40 46" width="40" height="46">${d?'':'<circle class="pulse" cy="-20" r="18" fill="#f2b632"/>'}<path d="M0 4c-10-12-16-17-16-25a16 16 0 0 1 32 0c0 8-6 13-16 25z" transform="translate(0,-4)" fill="${d?'#2f9e6a':'#c0392b'}" stroke="#3a2614" stroke-width="3"/>${d?'<path d="M-7-26l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>':`<text y="-20" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">${m+1}</text>`}</svg>`}
  const seen=tp.some(p=>p.seen.includes(i));
- return `<svg viewBox="-11 -11 22 22" width="16" height="16"><rect x="-8" y="-8" width="16" height="16" rx="2" fill="${seen?'#2f9e6a':'#ffd23f'}" stroke="#16324f" stroke-width="2.5"/></svg>`}
+ return `<svg viewBox="-11 -11 22 22" width="16" height="16"><circle r="8" fill="${seen?'#2f9e6a':'#ffd23f'}" stroke="#16324f" stroke-width="2.5"/></svg>`}
 function buildMap(){
  if(!LF){$('#map').innerHTML='<p style="padding:80px 20px;text-align:center;font-weight:800">Žemėlapiui reikia interneto ryšio. / The map needs an internet connection.</p>';return}
  LM=LF.map('map',{zoomControl:false,attributionControl:true,minZoom:11,maxZoom:18,maxBounds:[[54.78,23.72],[55.02,24.15]]}).setView([54.9,23.925],13);
  LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LM);
+ addDeco();
  markers=SH.map((s,i)=>{const mis=MI[i]!==undefined;
   const mk=LF.marker([s[6],s[5]],{zIndexOffset:mis?1000:0,keyboard:true,title:s[1],icon:LF.divIcon({className:'lpin',html:pinHtml(i),iconSize:mis?[40,46]:[16,16],iconAnchor:mis?[20,42]:[8,8]})}).addTo(LM);
   mk.on('click',()=>openShelter(i));return mk});
- $('#zin').onclick=()=>LM.zoomIn();$('#zout').onclick=()=>LM.zoomOut();$('#zloc').onclick=()=>{geoCentered=false;locate(true)};$('#zloc').setAttribute('aria-label',L().locate);setTimeout(()=>locate(false),600);
+ $('#zin').onclick=()=>LM.zoomIn();$('#zout').onclick=()=>LM.zoomOut();$('#zloc').onclick=()=>{geoCentered=false;if(S.geoOk)locate(true);else askGeo()};$('#zloc').setAttribute('aria-label',L().locate);setTimeout(()=>{if(S.geoOk)locate(false);else if(!S.geoAsk)askGeo()},600);
 }
+// storybook decorations: tree clusters in real parks + a few landmarks
+const TREEC=[['#7f9a3a','#5c7426'],['#2f5d50','#1f4239'],['#b8b83a','#8f8f22'],['#e9a7a0','#c97d76'],['#d9a93a','#b07f1c']];
+const treeSvg=k=>{const[c,d]=TREEC[k%TREEC.length];return k%3===1?`<svg viewBox="0 0 20 28" width="18" height="25"><rect x="9" y="18" width="2.4" height="9" rx="1" fill="#6b4a2b"/><path d="M10 1C4 8 3 14 4 19c2 2 10 2 12 0 1-5 0-11-6-18z" fill="${c}" stroke="${d}" stroke-width="1.2"/></svg>`:`<svg viewBox="0 0 24 26" width="22" height="24"><rect x="10.8" y="15" width="2.4" height="10" rx="1" fill="#6b4a2b"/><circle cx="12" cy="10" r="9" fill="${c}" stroke="${d}" stroke-width="1.2"/><circle cx="8.5" cy="7.5" r="2.4" fill="#fff" opacity=".25"/>${k%4===3?'<circle cx="15" cy="12" r="1.4" fill="#e85d4a"/><circle cx="9" cy="13" r="1.2" fill="#e85d4a"/>':''}</svg>`};
+const PARKS=[[54.9031,23.9411,300,26],[54.8770,23.9690,450,26],[54.8705,23.9105,120,8],[54.8985,23.8805,90,6],[54.9160,23.9480,140,8]];
+const LMKS=[[54.8988,23.8851,'castle',['Kauno pilis','Kaunas Castle']],[54.8967,23.8863,'hall',['Rotušė','Town Hall']],[54.8903,23.9143,'arena',['Žalgirio arena','Žalgiris Arena']]];
+const LMSVG={castle:`<svg viewBox="0 0 40 34" width="38" height="32"><path d="M4 33V12h6v4h4v-4h6v4h4v-4h6v21z" fill="#c9734a" stroke="#6b3a22" stroke-width="2" stroke-linejoin="round"/><path d="M26 33V6h10v27" fill="#b5603b" stroke="#6b3a22" stroke-width="2"/><path d="M25 7l6-6 6 6z" fill="#7a3b2a" stroke="#6b3a22" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 33v-7a3 3 0 0 1 6 0v7" fill="#6b3a22"/></svg>`,hall:`<svg viewBox="0 0 30 40" width="26" height="36"><path d="M15 1l3 8h-6z" fill="#8a6a3a" stroke="#5a4020" stroke-width="1.2"/><rect x="11" y="9" width="8" height="16" fill="#fff8e8" stroke="#8a7a5a" stroke-width="1.5"/><rect x="3" y="25" width="24" height="14" fill="#fff8e8" stroke="#8a7a5a" stroke-width="1.5"/><circle cx="15" cy="15" r="2.2" fill="#8a6a3a"/><path d="M8 39v-6M15 39v-6M22 39v-6" stroke="#8a7a5a" stroke-width="2"/></svg>`,arena:`<svg viewBox="0 0 44 28" width="40" height="26"><ellipse cx="22" cy="17" rx="20" ry="10" fill="#d7e3ea" stroke="#3d5a6b" stroke-width="2"/><ellipse cx="22" cy="13" rx="20" ry="9" fill="#2f9e6a" stroke="#1f6e4a" stroke-width="2"/><ellipse cx="22" cy="13" rx="10" ry="4" fill="#bfe3cf"/></svg>`};
+let decoL=null;
+function addDeco(){
+ LM.createPane('deco');LM.getPane('deco').style.zIndex=450;LM.getPane('deco').style.pointerEvents='none';
+ decoL=LF.layerGroup();let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ PARKS.forEach(([la,lo,r,n],pi)=>{for(let j=0;j<n;j++){const ang=rnd()*6.283,d=Math.sqrt(rnd())*r,k=Math.floor(rnd()*10)+pi;
+  const ll=[la+d*Math.cos(ang)/111320,lo+d*Math.sin(ang)/(111320*Math.cos(la*Math.PI/180))];
+  decoL.addLayer(LF.marker(ll,{pane:'deco',interactive:false,keyboard:false,icon:LF.divIcon({className:'deco',html:treeSvg(k),iconSize:[22,24],iconAnchor:[11,23]})}))}});
+ LMKS.forEach(([la,lo,k,nm])=>decoL.addLayer(LF.marker([la,lo],{pane:'deco',interactive:false,keyboard:false,icon:LF.divIcon({className:'deco lmk',html:`${LMSVG[k]}<b data-lt="${nm[0]}" data-en="${nm[1]}">${nm[S.lang==='en'?1:0]}</b>`,iconSize:[40,40],iconAnchor:[20,30]})})));
+ const upd=()=>{const z=LM.getZoom();if(z>=13){if(!LM.hasLayer(decoL))decoL.addTo(LM)}else if(LM.hasLayer(decoL))LM.removeLayer(decoL);$('#map').classList.toggle('zfar',z<15)};
+ LM.on('zoomend',upd);upd()}
 let meMk=null;
 let GEO=null,geoAsked=false,geoCentered=false;
 const distM=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.round(Math.sqrt(x*x+y*y)*R)};
 const fmtD=m=>m<1000?m+' m':(m/1000).toFixed(1).replace('.',S.lang==='en'?'.':',')+' km';
 function nearest(){let bi=0,bd=1e12;SH.forEach((s,i)=>{const d=distM(GEO[0],GEO[1],s[6],s[5]);if(d<bd){bd=d;bi=i}});return[bi,bd]}
-function locate(manual){if(!navigator.geolocation){if(manual)toast(L().geoNo);return}
+function askGeo(){const t=L();S.geoAsk=1;persist();
+ openSheet(`<div style="font-size:56px;text-align:center">📍</div><h2>${t.geoT}</h2><p>${t.geoWhy}</p><div class="row"><button class="btn" id="gY" style="flex:1">${t.geoYes}</button><button class="btn2" id="gN">${t.geoLater}</button></div>`);
+ $('#gY').onclick=()=>{closeSheet();S.geoOk=1;persist();geoCentered=false;locate(true)};$('#gN').onclick=closeSheet}
+function geoHelp(){const t=L(),ol=a=>`<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ openSheet(`<h2>${t.geoHelpT}</h2><p>${t.geoHelp}</p><h3>iPhone</h3>${ol(t.geoIos)}<h3>Android</h3>${ol(t.geoAnd)}<div class="row"><button class="btn" id="gR" style="flex:1">${t.tryAgain}</button><button class="btn2" id="gC">${t.close2}</button></div>`);
+ $('#gR').onclick=()=>{closeSheet();geoAsked=false;geoCentered=false;locate(true)};$('#gC').onclick=closeSheet}
+function locate(manual){if(!navigator.geolocation){if(manual)geoHelp();return}
  if(geoAsked&&!manual){return}geoAsked=true;
  navigator.geolocation.watchPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];
   if(ll[0]<54.78||ll[0]>55.02||ll[1]<23.72||ll[1]>24.15){GEO=null;if(!geoCentered){geoCentered=true;toast(L().far)}return}
   GEO=ll;if(meMk)meMk.setLatLng(GEO);
   if(!geoCentered||manual){geoCentered=true;manual=false;LM.setView(GEO,15);const[i,d]=nearest();toast(`${L().near}: ${SH[i][1]} (${fmtD(d)})`)}},
-  ()=>{if(manual)toast(L().geoNo)},{enableHighAccuracy:true,maximumAge:30000,timeout:20000})}
-function mePos(){if(GEO)return GEO;const p=teamP()[0];if(p&&p.done.length){const s=SH[M[p.done[p.done.length-1]].s];return[s[6],s[5]]}return[54.8935,23.903]}
+  e=>{if(manual&&!GEO)geoHelp()},{enableHighAccuracy:true,maximumAge:30000,timeout:20000})}
+function mePos(){if(GEO)return GEO;const p=teamP()[0];if(p&&p.done.length){const s=SH[msOf(p.done[p.done.length-1])];return[s[6],s[5]]}return[54.8935,23.903]}
 function meIcon(){const p=teamP()[0];return LF.divIcon({className:'lpin',iconSize:[56,74],iconAnchor:[28,74],html:`<div class="me"><span class="mel">${esc(L().here)}</span><div class="mea">${avatar(p.a)}</div><svg viewBox="0 0 20 14" width="22" height="16" style="display:block;margin:-3px auto 0"><path d="M0 0h20L10 14z" fill="${scarfC(p.a)||'#c0392b'}" stroke="#3a2614" stroke-width="2" stroke-linejoin="round"/></svg></div>`})}
 function drawMap(){
  if(!LM)buildMap();
+ if(LM&&fitMis&&!GEO){fitMis=false;const P=S.players[0];if(P&&P.ms)LM.fitBounds(P.ms.map(i=>[SH[i][6],SH[i][5]]),{padding:[50,50],maxZoom:16})}
  if(LM&&teamP()[0]){if(!meMk)meMk=LF.marker(mePos(),{icon:meIcon(),zIndexOffset:3000,interactive:false}).addTo(LM);else{meMk.setLatLng(mePos());meMk.setIcon(meIcon())}}
+ document.querySelectorAll('.lmk b').forEach(b=>b.textContent=b.dataset[S.lang==='en'?'en':'lt']);
  if(LM){markers.forEach((mk,i)=>{const mis=MI[i]!==undefined;mk.setIcon(LF.divIcon({className:'lpin',html:pinHtml(i),iconSize:mis?[40,46]:[16,16],iconAnchor:mis?[20,42]:[8,8]}))});setTimeout(()=>LM.invalidateSize(),50)}
  renderHud();
 }
