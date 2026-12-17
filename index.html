@@ -128,6 +128,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .me{width:56px;text-align:center;position:relative}.mea svg{width:52px;height:52px;border:3px solid #3a2614;border-radius:50%;background:#fff;display:block;margin:0 auto}
 .mel{position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#3a2614;color:#fff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:8px}
 .me{animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.me{animation:none}}
+.accb{background:#fff;border:3px solid #d8c7a5;border-radius:14px;padding:6px 8px;min-width:58px;display:flex;align-items:center;justify-content:center}.accb.sel{border-color:#c0392b;background:#fbe3a6}
 </style>
 </head>
 <body>
@@ -334,6 +335,10 @@ const CHEEK=(y=56)=>`<circle cx="37" cy="${y}" r="3.5" fill="#ff9e8a" opacity=".
 const SCARF=c=>`<path d="M32 72c10 6 26 6 36 0l2 7c-12 7-28 7-40 0z" fill="${c}"/><path d="M60 76l6 14-7 1-4-13z" fill="${c}"/>`;
 const BGS=['#f3e3c3','#bfe3f5','#cdeec0','#f8cfd9','#e2d4f5','#ffe08a','#3a2614'];
 const ACCS=['glasses','bow','patch','bowtie'];
+const ACCI={glasses:'<g fill="#fff" stroke="#2a1a0c" stroke-width="2.5"><circle cx="11" cy="15" r="8"/><circle cx="29" cy="15" r="8"/><path d="M19 15h2" fill="none"/></g>',
+bow:'<path d="M20 15L6 6v18zM20 15l14-9v18z" fill="#e0607e" stroke="#2a1a0c" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="15" r="4" fill="#c0392b" stroke="#2a1a0c" stroke-width="1.5"/>',
+patch:'<path d="M2 8L38 14" stroke="#2a1a0c" stroke-width="2"/><ellipse cx="22" cy="17" rx="9" ry="8" fill="#2a1a0c"/>',
+bowtie:'<path d="M20 15L6 7v16zM20 15l14-8v16z" fill="#2b6cb0" stroke="#2a1a0c" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="11" width="8" height="8" rx="2" fill="#1d4f8a"/>'};
 const ANC={girl:[50,50,8,34,30,74],boy:[50,50,8,30,30,74],kid:[51,50,8,34,32,74],cat:[50,50,9,40,36,74],dog:[48,50,9,38,32,74],deer:[48,50,9,40,34,74],stork:[37,47,6,40,27,58],oak:[50,50,8,36,22,82]};
 function accSvg(kind,acc){const[ey,cx,dx,bx,by,ny]=ANC[kind]||ANC.kid;let o='';acc=acc||{};
  if(acc.patch)o+=`<path d="M${cx-24} ${ey-12}L${cx+24} ${ey-6}" stroke="#2a1a0c" stroke-width="2"/><ellipse cx="${cx+dx}" cy="${ey}" rx="6.5" ry="6" fill="#2a1a0c"/>`;
@@ -412,13 +417,13 @@ function renderPlayers(){
  $('#s-players').innerHTML=`<div class="wrap">
  <div class="top"><h2 style="font-size:34px;color:var(--deep)">${t.me}</h2><button class="btn2" id="langSw">${t.lang}</button></div>
  <div class="panel">
- <div class="creator"><span id="prev">${avatar(a)}</span><div style="display:flex;flex-direction:column;gap:8px">
- <label class="lbl" for="pname">${t.name}</label><input id="pname" maxlength="16" value="${esc(draft.name)}" autocomplete="off">
- <span class="lbl">${t.color}</span><div class="row">${ACC.map((c,i)=>`<button class="opt ${a.c===i?'sel':''}" style="background:${c}" data-c="${i}" aria-label="${t.color} ${i+1}"></button>`).join('')}</div>
- <span class="lbl">${t.bgc}</span><div class="row">${BGS.map((c,i)=>`<button class="opt ${(a.bg|0)===i?'sel':''}" style="background:${c}" data-bg="${i}" aria-label="${t.bgc} ${i+1}"></button>`).join('')}</div>
- <span class="lbl">${t.accT}</span><div class="row">${ACCS.map((k,i)=>`<button class="opttxt ${a.acc&&a.acc[k]?'sel':''}" data-acc="${k}" aria-pressed="${!!(a.acc&&a.acc[k])}">${t.accN[i]}</button>`).join('')}</div></div></div>
+ <span id="prev">${avatar(a)}</span>
  <span class="lbl">${t.pickC}</span>
  <div class="plist">${KINDS.map((k,i)=>`<button class="pcard ${a.kind===k?'sel':''}" data-kind="${k}" aria-pressed="${a.kind===k}" aria-label="${KN[S.lang||'lt'][i]}">${charSvg(k,ACC[a.c],{bg:a.bg,acc:a.acc})}</button>`).join('')}</div>
+ <span class="lbl">${t.accT}</span><div class="row">${ACCS.map((k,i)=>`<button class="accb ${a.acc&&a.acc[k]?'sel':''}" data-acc="${k}" aria-pressed="${!!(a.acc&&a.acc[k])}" aria-label="${t.accN[i]}"><svg viewBox="0 0 40 30" width="40" height="30">${ACCI[k]}</svg></button>`).join('')}</div>
+ <span class="lbl">${t.color}</span><div class="row">${ACC.map((c,i)=>`<button class="opt ${a.c===i?'sel':''}" style="background:${c}" data-c="${i}" aria-label="${t.color} ${i+1}"></button>`).join('')}</div>
+ <span class="lbl">${t.bgc}</span><div class="row">${BGS.map((c,i)=>`<button class="opt ${(a.bg|0)===i?'sel':''}" style="background:${c}" data-bg="${i}" aria-label="${t.bgc} ${i+1}"></button>`).join('')}</div>
+ <label class="lbl" for="pname">${t.name}</label><input id="pname" maxlength="16" value="${esc(draft.name)}" autocomplete="off">
  </div>
  <button class="btn" id="go" style="font-size:20px">${t.play}</button></div>`;
  $('#s-players').scrollTop=sy;
