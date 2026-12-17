@@ -117,7 +117,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
 .src a{color:var(--deep2);font-weight:800}
 .small{font-size:13px;color:var(--muted)}
 .close{align-self:flex-end;background:#e8eef5;color:var(--deep);width:44px;padding:0}
-.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;z-index:3000;display:none}
+.toast{position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));max-width:90%;text-align:center;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;z-index:3000;display:none}
 .tmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#5a3d22}
 .tmap .pc{position:relative;overflow:hidden}
 .tmap .pc svg{position:absolute;width:400%;height:300%}
@@ -143,7 +143,7 @@ input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px 
  <section class="screen" id="s-map">
   <div id="map"></div>
   <div class="hud"><div class="who" id="who"></div></div>
-  <div class="zoom"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="-">−</button></div>
+  <div class="zoom"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="-">−</button><button id="zloc" aria-label="loc"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="6" fill="none" stroke="#3a2614" stroke-width="2.5"/><circle cx="12" cy="12" r="2.5" fill="#c0392b"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="#3a2614" stroke-width="2.5"/></svg></button></div>
   <div class="legend" id="legend"></div>
   <div class="dock" id="dock"></div>
  </section>
@@ -160,7 +160,7 @@ const KEY='saugus-kaunas-v1';
 /* ---------- texts ---------- */
 const T={
 lt:{start:'Žaidimas apie tai, kaip ramiai ir protingai pasiruošti netikėtoms situacijoms. Tyrinėk Kauno žemėlapį, vykdyk misijas prie tikrų priedangų ir susirink išgyvenimo kuprinę.',
-players:'Žaidėjai',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',bgc:'Fono spalva',accT:'Priedai',accN:['Akiniai','Kaspinėlis','Akies raištis','Drugelis','Gilės kepurė','Gimtadienio kepurėlė','Ausinės','Raudona skarelė','Mėlyna skarelė','Žalia skarelė','Geltona skarelė','Violetinė skarelė'],here:'Tu čia',edit:'Keisti',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
+players:'Žaidėjai',me:'Tavo personažas',pickC:'Pasirink, kas būsi',color:'Skarelės spalva',bgc:'Fono spalva',accT:'Priedai',accN:['Akiniai','Kaspinėlis','Akies raištis','Drugelis','Gilės kepurė','Gimtadienio kepurėlė','Ausinės','Raudona skarelė','Mėlyna skarelė','Žalia skarelė','Geltona skarelė','Violetinė skarelė'],here:'Tu čia',near:'Artimiausia priedanga',far:'Atrodo, esi ne Kaune, todėl rodome miesto centrą.',geoNo:'Vietos nustatyti nepavyko. Leisk naršyklei naudoti tavo vietą (Nustatymai → Privatumas → Vietos paslaugos).',dist:'Nuo tavęs',locate:'Kur aš?',edit:'Keisti',pick:'Pasirink, kas žaidžia. Gali pažymėti iki 4 – tada misijas vykdysite kartu kaip komanda.',newp:'Naujas žaidėjas',create:'Susikurk personažą',name:'Vardas',skin:'Oda',hair:'Plaukai',style:'Šukuosena',shirt:'Marškinėliai',acc:'Priedas',save:'Išsaugoti',cancel:'Atšaukti',play:'Žaisti',playTeam:'Žaisti komandoje',lvl:'Lygis',xp:'taškai',
 styles:['Trumpi','Ilgi','Garbanoti','Kuodas'],accs:['Nieko','Kepurė','Akiniai','Lankelis'],
 kit:'Kuprinė',facts:'Užrašai',tmap:'Lobio žemėlapis',piece:'Radai žemėlapio gabalą',tmapT:'Senasis tvirtovės žemėlapis',tmapS:'Kiekvienoje misijų slėptuvėje paslėptas vienas gabalas. Surink visus 12 ir rask lobį!',treasure:'Lobis rastas!',treasureTxt:'Tvirtovės sargų lobis yra ne auksas, o žinios ir pilna kuprinė. Dabar tu žinai, kaip apsaugoti save ir kitus. Tu tikras Kauno lobių ieškotojas!',hunt:'Šioje slėptuvėje paslėptas žemėlapio gabalas. Įveik užduotis ir jį rasi!',team:'Žaidėjai',about:'Apie',lang:'EN',
 legendM:'Žemėlapio gabalas',legendS:'Priedanga',legendD:'Atlikta',
@@ -183,7 +183,7 @@ aboutHtml:`<p>Žaidimas skirtas 7–14 metų vaikams. Jis moko ramiai: kur yra p
 <p class="small">Šaltiniai: PAGD duomenys open.geodata.gov.lt; lt72.lt; bendrasis pagalbos numeris 112.</p>`,
 reset:'Pradėti iš naujo (ištrinti visus žaidėjus)',sure:'Tikrai ištrinti? Paspausk dar kartą.'},
 en:{start:'A game about getting ready for emergencies, calmly and smartly. Explore the map of Kaunas, complete missions at real shelters and collect your survival backpack.',
-players:'Players',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',bgc:'Background',accT:'Extras',accN:['Glasses','Hair bow','Eye patch','Bow tie','Acorn cap','Party hat','Headphones','Red scarf','Blue scarf','Green scarf','Yellow scarf','Purple scarf'],here:'You are here',edit:'Edit',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
+players:'Players',me:'Your character',pickC:'Choose who you will be',color:'Scarf colour',bgc:'Background',accT:'Extras',accN:['Glasses','Hair bow','Eye patch','Bow tie','Acorn cap','Party hat','Headphones','Red scarf','Blue scarf','Green scarf','Yellow scarf','Purple scarf'],here:'You are here',near:'Nearest shelter',far:'Looks like you are not in Kaunas, so we show the city centre.',geoNo:'Could not find your location. Allow the browser to use your location in Settings.',dist:'From you',locate:'Where am I?',edit:'Edit',pick:'Choose who is playing. Pick up to 4 to play missions together as a team.',newp:'New player',create:'Create your character',name:'Name',skin:'Skin',hair:'Hair',style:'Hairstyle',shirt:'T-shirt',acc:'Extra',save:'Save',cancel:'Cancel',play:'Play',playTeam:'Play as a team',lvl:'Level',xp:'points',
 styles:['Short','Long','Curly','Bun'],accs:['None','Cap','Glasses','Headband'],
 kit:'Backpack',facts:'Notes',tmap:'Treasure map',piece:'You found map piece',tmapT:'The old fortress map',tmapS:'One piece is hidden at each mission shelter. Collect all 12 and find the treasure!',treasure:'Treasure found!',treasureTxt:'The fortress guards’ treasure isn’t gold. It’s knowledge and a full backpack. Now you know how to keep yourself and others safe. You are a true Kaunas treasure hunter!',hunt:'A map piece is hidden in this shelter. Complete the tasks to find it!',team:'Players',about:'About',lang:'LT',
 legendM:'Map piece',legendS:'Shelter',legendD:'Done',
@@ -411,7 +411,7 @@ const title=xp=>L().titles[Math.min(level(xp)-1,L().titles.length-1)];
 
 /* ---------- screens ---------- */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s-map')drawMap()}
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2200)}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',4500)}
 function openSheet(html){$('#sheet').innerHTML=html;$('#veil').classList.add('on');$('#sheet').scrollTop=0}
 function closeSheet(){$('#veil').classList.remove('on')}
 $('#veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
@@ -462,10 +462,21 @@ function buildMap(){
  markers=SH.map((s,i)=>{const mis=MI[i]!==undefined;
   const mk=LF.marker([s[6],s[5]],{zIndexOffset:mis?1000:0,keyboard:true,title:s[1],icon:LF.divIcon({className:'lpin',html:pinHtml(i),iconSize:mis?[40,46]:[22,22],iconAnchor:mis?[20,42]:[11,11]})}).addTo(LM);
   mk.on('click',()=>openShelter(i));return mk});
- $('#zin').onclick=()=>LM.zoomIn();$('#zout').onclick=()=>LM.zoomOut();
+ $('#zin').onclick=()=>LM.zoomIn();$('#zout').onclick=()=>LM.zoomOut();$('#zloc').onclick=()=>{geoCentered=false;locate(true)};$('#zloc').setAttribute('aria-label',L().locate);setTimeout(()=>locate(false),600);
 }
 let meMk=null;
-function mePos(){const p=teamP()[0];if(p&&p.done.length){const s=SH[M[p.done[p.done.length-1]].s];return[s[6],s[5]]}return[54.8935,23.903]}
+let GEO=null,geoAsked=false,geoCentered=false;
+const distM=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.round(Math.sqrt(x*x+y*y)*R)};
+const fmtD=m=>m<1000?m+' m':(m/1000).toFixed(1).replace('.',S.lang==='en'?'.':',')+' km';
+function nearest(){let bi=0,bd=1e12;SH.forEach((s,i)=>{const d=distM(GEO[0],GEO[1],s[6],s[5]);if(d<bd){bd=d;bi=i}});return[bi,bd]}
+function locate(manual){if(!navigator.geolocation){if(manual)toast(L().geoNo);return}
+ if(geoAsked&&!manual){return}geoAsked=true;
+ navigator.geolocation.watchPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];
+  if(ll[0]<54.78||ll[0]>55.02||ll[1]<23.72||ll[1]>24.15){GEO=null;if(!geoCentered){geoCentered=true;toast(L().far)}return}
+  GEO=ll;if(meMk)meMk.setLatLng(GEO);
+  if(!geoCentered||manual){geoCentered=true;manual=false;LM.setView(GEO,15);const[i,d]=nearest();toast(`${L().near}: ${SH[i][1]} (${fmtD(d)})`)}},
+  ()=>{if(manual)toast(L().geoNo)},{enableHighAccuracy:true,maximumAge:30000,timeout:20000})}
+function mePos(){if(GEO)return GEO;const p=teamP()[0];if(p&&p.done.length){const s=SH[M[p.done[p.done.length-1]].s];return[s[6],s[5]]}return[54.8935,23.903]}
 function meIcon(){const p=teamP()[0];return LF.divIcon({className:'lpin',iconSize:[56,74],iconAnchor:[28,74],html:`<div class="me"><span class="mel">${esc(L().here)}</span><div class="mea">${avatar(p.a)}</div><svg viewBox="0 0 20 14" width="22" height="16" style="display:block;margin:-3px auto 0"><path d="M0 0h20L10 14z" fill="${scarfC(p.a)||'#c0392b'}" stroke="#3a2614" stroke-width="2" stroke-linejoin="round"/></svg></div>`})}
 function drawMap(){
  if(!LM)buildMap();
@@ -489,7 +500,7 @@ function renderHud(){
 
 /* ---------- shelter card ---------- */
 function shelterInfo(i){const s=SH[i],t=L();return `<div><span class="tag">${t.shelter}</span>${s[4]?`<span class="tag">${t.open24}</span>`:''}</div>
- <h3 style="font-size:20px">${esc(s[0])}</h3><div class="addr">${esc(s[1])} · ${esc(s[2])} ${S.lang==='en'?'ward':'seniūnija'} · ${t.cap}: ${s[3]} ${t.people}</div>`}
+ <h3 style="font-size:20px">${esc(s[0])}</h3><div class="addr">${esc(s[1])} · ${esc(s[2])} ${S.lang==='en'?'ward':'seniūnija'} · ${t.cap}: ${s[3]} ${t.people}${GEO?` · ${t.dist}: ${fmtD(distM(GEO[0],GEO[1],s[6],s[5]))}`:''}</div>`}
 function openShelter(i){
  const t=L(),m=MI[i];
  if(m!==undefined){const mm=M[m],x=ml(mm),done=teamP().every(p=>p.done.includes(m));
